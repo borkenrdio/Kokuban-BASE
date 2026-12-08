@@ -2638,5 +2638,15 @@
       "description": "https://images.microcms-assets.io/assets/55c151aecffc4472b4f77af5a6755e38/ecf3eac35e70487a960eab733943165c/20261201_195805622%20(1",
       "image": ""
     }
+  },
+  "https://mirai-touch.com/": {
+    "fetchedAt": "2026-12-08T09:48:27.290Z",
+    "metadata": {
+      "url": "https://mirai-touch.com/",
+      "host": "mirai-touch.com",
+      "title": "ミライタッチ | インクルーシブ電子黒板",
+      "description": "「インクルーシブ電子黒板」が教育現場を大きく変えていきます。4Kの高画質な映像、高性能なテクノロジーが、教育に新しい可能性をもたらします。",
+      "image": "https://mirai-touch.com/wp-content/themes/yma/assets/images/index/mv.png"
+    }
   }
 }
