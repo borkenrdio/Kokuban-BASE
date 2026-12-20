@@ -12,6 +12,7 @@ test('one canonical page per school, with independent exam days and subjects', t
   const write=(p,s)=>fs.writeFileSync(path.join(dir,p),s);
   const run=()=>execFileSync(process.execPath,['scripts/build-kaito.mjs'],{cwd:dir});
   fs.mkdirSync(path.join(dir,'scripts'));
+  fs.cpSync('scripts/kaito-analysis',path.join(dir,'scripts/kaito-analysis'),{recursive:true});
   for(const name of ['build-kaito.mjs','kaito-template.html','kaito-schedule.txt','kaito-exams.json','kaito-photos.json']){
     fs.copyFileSync('scripts/'+name,path.join(dir,'scripts',name));
   }
@@ -53,4 +54,12 @@ test('one canonical page per school, with independent exam days and subjects', t
   assert.ok(!page('koyo').includes('テスト'));
   run();
   assert.equal(html,page('nada'));
+  const guide=()=>page('rakusei');
+  assert.match(guide(),/洛星中学校の入試対策と過去問分析/);
+  assert.doesNotMatch(page('nada'),/rakusei-score/);
+  for(const [,id] of guide().matchAll(/href="#(study[\w-]*)"/g))assert.ok(guide().includes('id="'+id+'"'));
+  write(root+'rakusei-0116-sansu.pdf','%PDF-test-only');
+  run();
+  assert.ok(guide().includes('rakusei-0116-sansu.pdf'));
+  assert.ok(guide().indexOf('rakusei-0116-sansu.pdf')<guide().indexOf('id="study"'));
 });

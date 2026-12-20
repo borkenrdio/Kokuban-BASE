@@ -153,6 +153,11 @@ function buildSchool(e){
   const title='2027年度 '+e.school+' 解答速報'+(e.round?' '+e.round:'')+'｜Kokuban BASE';
   const desc='2027年度 '+e.school+'の入試解答を速報します。';
   const {image,credit}=campus(e);
+  const guidePath='scripts/kaito-analysis/'+e.key+'.html';
+  const guide=fs.existsSync(guidePath)?read(guidePath).trim():'';
+  const [contents,article]=guide.split('<!-- article -->');
+  if(guide)assert(article,'Missing article in '+guidePath);
+  const schoolHead=guide?head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=1">\n</head>'):head;
   const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,url:address,description:desc,
     inLanguage:'ja',dateModified:e.updated||updated,isPartOf:{'@type':'CollectionPage',url},
     about:{'@type':'School',name:e.school,alternateName:short}};
@@ -167,18 +172,18 @@ function buildSchool(e){
 <div class="meta"><p>${meta}</p><small>${updatedLabel(e.updated||updated)} 更新</small></div>
 </div>
 ${image}
-</div>
+</div>${guide?'\n'+contents.trim():''}
 ${e.sessions?timetable(e,rounds):`<section class="keys">
 <h2>科目別解答（PDF）</h2>
 <div class="pdfs">${links}</div>
 </section>`}
-${panels?'<section class="check"><h2>画面で答え合わせ</h2>'+panels+'</section>':''}
+${panels?'<section class="check"><h2>画面で答え合わせ</h2>'+panels+'</section>':''}${guide?'\n'+article.trim():''}
 <a class="exam-home" href="/kaito-sokuho/">← 入試トップへ戻る</a>
 ${credit?'<div class="credit" data-nosnippet>'+credit+'</div>':''}
 `;
   const tokens={home:'/kaito-sokuho/',homeLabel:'← 入試トップへ戻る',plan:'/kaito-sokuho/#schedule',title,desc,url:address,schema:JSON.stringify(schema)};
   fs.mkdirSync(dest,{recursive:true});
-  fs.writeFileSync(dest+'/index.html',(head+content+tail).replace(/@@(\w+)@@/g,(_,k)=>tokens[k]));
+  fs.writeFileSync(dest+'/index.html',(schoolHead+content+tail).replace(/@@(\w+)@@/g,(_,k)=>tokens[k]));
 }
 
 for(const e of exams)buildSchool(e);
