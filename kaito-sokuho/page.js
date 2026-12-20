@@ -2,9 +2,9 @@ function initSearch(){
 const q = document.querySelector('input[type=search]');
 if(!q)return;
 const clear = document.querySelector('.search button');
-const results = document.querySelector('#matches');
-const groups = [...document.querySelectorAll('details')];
-const schools = [...document.querySelectorAll('#answers article')];
+const answers = document.querySelector('#answers');
+const groups = [...document.querySelectorAll('.pref details')];
+const schools = [...document.querySelectorAll('#answers tbody tr')];
 const normalize = s=>s.normalize('NFKC').replace(/\s+/g,'').replace(/中学校$/,'').toLowerCase();
 function filter(){
   const raw=normalize(q.value).replace(/2027年度?|解答速報|回答速報|回答|解答|答え|こたえ|pdf|速報/g,'').replace(/^海陽学園/,'海陽').replace(/^かいよう/,'海陽').replace(/^おかやま/,'岡山');
@@ -12,18 +12,19 @@ function filter(){
   const term=normalize(sub?raw.replace(sub,''):raw);
   clear.hidden=!q.value;
   let count=0;
-  results.replaceChildren();
-  if(term||sub)for(const school of schools){
-    if(!normalize(school.querySelector('h3').textContent).includes(term))continue;
-    const copy=school.cloneNode(true);
-    if(sub)for(const a of copy.querySelectorAll('.pdfs a'))if(!a.textContent.includes(sub))a.remove();
-    if(copy.querySelector('.pdfs a'))results.append(copy);
+  let published=0;
+  for(const school of schools){
+    const match=normalize(school.querySelector('th').textContent+school.cells[2].textContent).includes(term);
+    for(const a of school.querySelectorAll('.pdfs a'))a.hidden=!!sub&&!a.textContent.includes(sub);
+    school.hidden=!match||!school.querySelector('.pdfs a:not([hidden])');
+    if(!school.hidden)published++;
   }
-  results.hidden=!results.children.length;
+  answers.hidden=!published;
+  document.querySelector('#answers h2').textContent=term||sub?'検索結果の解答速報':'最新の解答速報';
   for(const group of groups){
     let n=0;
     for(const li of group.querySelectorAll('li')){
-      li.hidden=!!sub||!normalize(li.dataset.region+li.querySelector('span').textContent).includes(term);
+      li.hidden=!!sub||!normalize(li.dataset.region+li.querySelector('span').textContent+'中').includes(term);
       if(!li.hidden)n++;
     }
     count+=n;
@@ -31,12 +32,16 @@ function filter(){
     group.open=!!term && !!n;
     group.querySelector('small').textContent=n+'校';
   }
-  document.querySelector('[role=status]').textContent=!term&&!sub?'': count+results.children.length?
-    '公開済み '+results.children.length+'件　掲載予定 '+count+'校':'該当する学校がありません。学校名の一部で検索してください。';
+  document.querySelector('#schedule').hidden=!count;
+  document.querySelector('[role=status]').textContent=!term&&!sub?'': count+published?
+    '公開済み '+published+'件　掲載予定 '+count+'校':'該当する学校がありません。学校名の一部で検索してください。';
 }
 q.closest('.search').hidden=false;
 q.addEventListener('input',filter);
 clear.onclick=()=>{q.value='';filter();q.focus()};
+document.querySelector('nav a[href="#schedule"]').addEventListener('click',()=>{
+  if(q.value){q.value='';filter()}
+});
 filter();
 }
 initSearch();
