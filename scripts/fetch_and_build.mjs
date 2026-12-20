@@ -1906,6 +1906,9 @@ function generateSitemap(articles, newsItems = []) {
   xml += `  <url>\n    <loc>${BASE_URL}/article/</loc>\n    <priority>0.9</priority>\n    <changefreq>daily</changefreq>\n  </url>\n`;
 
   xml += `  <url>\n    <loc>${BASE_URL}/kaito-sokuho/</loc>\n    <priority>0.8</priority>\n    <changefreq>daily</changefreq>\n  </url>\n`;
+  for (const {key} of JSON.parse(fs.readFileSync('scripts/kaito-exams.json','utf8')).exams) {
+    xml += `  <url>\n    <loc>${BASE_URL}/kaito-sokuho/2027/${key}/</loc>\n  </url>\n`;
+  }
   const staticPages = [
     'denshikokuban',
     'check',

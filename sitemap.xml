@@ -16,6 +16,12 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
+    <loc>https://kokuban-base.com/kaito-sokuho/2027/okayama-b/</loc>
+  </url>
+  <url>
+    <loc>https://kokuban-base.com/kaito-sokuho/2027/kaiyo-1/</loc>
+  </url>
+  <url>
     <loc>https://kokuban-base.com/denshikokuban/</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
