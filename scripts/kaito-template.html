@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kokuban-base.com/assets/ogp-juku.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/kaito-sokuho/page.css?v=plan1">
+<link rel="stylesheet" href="/kaito-sokuho/page.css?v=examnav1">
 <script type="application/ld+json">@@schema@@</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GSSKLZ6EDH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-GSSKLZ6EDH');</script>
@@ -23,8 +23,8 @@
 <body>
 <svg style="display:none" aria-hidden="true"><symbol id="doc" viewBox="0 0 20 20"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M4 1.5h8L17 7v11.5H4zM12 1.5V7h5M6 15C12 12 12 7 10 7S11 15 15 13C15 11 8 11 6 15"/></g></symbol></svg>
 <header id="top"><nav class="wrap" aria-label="解答速報メニュー">
-<a class="brand" href="/">Kokuban BASE</a>
-<a class="current" href="@@home@@">解答速報</a>
+<a class="brand" href="@@home@@" aria-label="Kokuban BASE 入試トップ">Kokuban BASE</a>
+<a class="current" href="@@home@@">@@homeLabel@@</a>
 <a href="@@plan@@">掲載予定校</a>
 <a href="#teachers">学習塾向けサービス</a>
 </nav></header>
@@ -33,7 +33,7 @@
 <!-- SCHOOL-BODY -->
 <div class="hero">
 <h1>2027年度 中学入試 解答速報</h1>
-<div class="meta"><p>入試問題の入手から12時間以内を目安に解答を公開。</p><small>@@updated@@ 更新</small></div>
+<div class="meta"><p>@@timing@@</p><small>@@updated@@ 更新</small></div>
 </div>
 <div class="search" hidden>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15 15 6 6"/></svg>
@@ -51,7 +51,7 @@
 <section id="schedule">
 <h2>関西の掲載予定校</h2>
 <div class="pref">@@schedule@@</div>
-<p class="note">2027年1月の入試は、問題を入手できた学校から順次掲載します。<a href="https://vmoshi.com/wp2/wp-content/uploads/2027-jh-nittei.pdf">日程の出典（PDF）</a></p>
+<p class="note">2027年1月の入試は、学校・科目ごとに順次掲載します。<a href="https://vmoshi.com/wp2/wp-content/uploads/2027-jh-nittei.pdf">日程の出典（PDF）</a></p>
 @@featured@@
 </section>
 <!-- END-SCHOOL-BODY -->
@@ -68,10 +68,14 @@
 <a href="/columns/Gemini/">生成AIで練習問題を作る方法</a>
 <a href="/juku/">塾向けの電子黒板を比較する</a>
 </div>
+<a class="site-banner" href="/">
+<img src="/assets/hero-board.png" width="90" height="90" alt="">
+<span><strong>Kokuban BASE</strong>全体トップへ戻る <span aria-hidden="true">→</span></span>
+</a>
 </aside>
 </main>
 <footer><div class="wrap">
-<a class="brand" href="/">Kokuban BASE</a>
+<a class="brand" href="@@home@@" aria-label="Kokuban BASE 入試トップ">Kokuban BASE</a>
 <span>中学入試の情報を、塾・教育関係者の現場に届けるメディア</span>
 <a href="/company/">運営者情報</a><a href="/terms/">利用規約</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a>
 </div></footer>

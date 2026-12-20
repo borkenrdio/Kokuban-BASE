@@ -6,6 +6,7 @@ const read = path => fs.readFileSync(path,'utf8').replace(/^\uFEFF/,'');
 let {updated,exams} = JSON.parse(read('scripts/kaito-exams.json'));
 const root = 'kaito-sokuho';
 const url = 'https://kokuban-base.com/'+root+'/';
+const timing='試験終了後6時間以内を目安に、解答を速報します。';
 const subjects = {国語:'kokugo',算数:'sansu',理科:'rika',社会:'shakai'};
 const weekdays = '日月火水木金土';
 const date = iso => {
@@ -116,7 +117,7 @@ ${blocks}
 </section>
 <section class="release">
 <h2>解答の公開について</h2>
-<p>${ready?'公開済みの科目は上のリンクから解答PDFを開けます。':''}入試問題を入手してから12時間以内を目安に、このページで解答例を公開します。問題を入手できなかった科目は掲載できません。</p>
+<p>${ready?'公開済みの科目は上のリンクから解答PDFを開けます。':''}${timing}</p>
 <p class="note">Kokuban BASE独自の解答例です。学校の公式解答と異なる場合があります。</p>
 </section>`;
 }
@@ -150,8 +151,9 @@ ${e.sessions?timetable(e,rounds):`<section class="keys">
 <p class="note">各科目の解答PDFが別のタブで開きます。Kokuban BASE独自の解答例で、学校の公式解答と異なる場合があります。</p>
 </section>`}
 ${panels?'<section class="check"><h2>画面で答え合わせ</h2><p>'+[e.school,e.round].filter(Boolean).join(' ')+'の解答例を、大問ごとに確認できます。</p>'+panels+'</section>':''}
+<a class="exam-home" href="/kaito-sokuho/">← 入試トップへ戻る</a>
 `;
-  const tokens={home:'/kaito-sokuho/',plan:'/kaito-sokuho/#schedule',title,desc,url:address,schema:JSON.stringify(schema)};
+  const tokens={home:'/kaito-sokuho/',homeLabel:'← 入試トップへ戻る',plan:'/kaito-sokuho/#schedule',title,desc,url:address,schema:JSON.stringify(schema)};
   fs.mkdirSync(dest,{recursive:true});
   fs.writeFileSync(dest+'/index.html',(head+content+tail).replace(/@@(\w+)@@/g,(_,k)=>tokens[k]));
 }
@@ -171,7 +173,7 @@ const title='2027年度 中学入試 解答速報｜関西の入試日程・学�
 const desc='2027年度の中学受験に向けた入試日程と解答速報。'+publishedRounds.slice(0,3).map(({school,session})=>school.school+'（'+session.round+'）').join('、')+'などの解答例を科目別PDFで掲載。関西2府4県の掲載予定校も検索できます。';
 const schema={'@context':'https://schema.org','@type':'CollectionPage',inLanguage:'ja',name:title,description:desc,url,dateModified:updated,mainEntity:{'@type':'ItemList',itemListElement:pdfs}};
 let html=template;
-const tokens={home:'#top',plan:'#schedule',title,desc,url,schema:JSON.stringify(schema),cards,schedule,featured,updated:updatedLabel(updated)};
+const tokens={home:'#top',homeLabel:'解答速報',timing,plan:'#schedule',title,desc,url,schema:JSON.stringify(schema),cards,schedule,featured,updated:updatedLabel(updated)};
 html=html.replace(/@@(\w+)@@/g,(_,key)=>{assert(key in tokens);return tokens[key]});
 fs.writeFileSync(root+'/index.html',html);
 if(changed)fs.writeFileSync('scripts/kaito-exams.json',JSON.stringify({updated,exams},null,2).replace(/\[\s+(\d+),\s+(\d+)\s+\]/g,'[$1, $2]')+'\n');

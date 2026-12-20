@@ -196,3 +196,21 @@ footer span,footer a:not(:first-child,:nth-child(3)){padding-left:14px;border-le
   .session h3{font-size:14px}
   .session .pdfs a{padding:3px 0}
 }
+.exam-home{display:inline-block;margin-top:21px;padding:6px 0;font-weight:650;font-size:14px}
+.site-banner{clear:both;display:flex;align-items:center;gap:12px;margin-top:18px;padding:4px 12px;background:linear-gradient(115deg,#205490,#10294e 74%);color:white;font-size:13px;font-weight:600;text-decoration:none}
+#teachers .site-banner img{float:none;width:30%;max-width:92px;aspect-ratio:1;object-fit:contain;margin:0}
+.site-banner strong{display:block;font:bold 21px/1.4 "Times New Roman",serif;white-space:nowrap}
+.site-banner:hover{color:white;background:#164884;text-decoration:underline}
+@media(min-width:541px) and (max-width:900px){
+  .site-banner{justify-content:center;gap:23px}
+  #teachers .site-banner img{width:72px}
+}
+@media(max-width:620px){
+  nav{gap:0;font-size:12px}
+  nav a:not(.brand){padding-inline:2px}
+}
+@media(max-width:365px){
+  nav{font-size:11px}
+  .site-banner strong{font-size:19px}
+  .site-banner{gap:8px;padding-inline:8px}
+}
