@@ -157,7 +157,7 @@ function buildSchool(e){
   const guide=fs.existsSync(guidePath)?read(guidePath).trim():'';
   const [contents,article]=guide.split('<!-- article -->');
   if(guide)assert(article,'Missing article in '+guidePath);
-  const schoolHead=guide?head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=1">\n</head>'):head;
+  const schoolHead=guide?head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=2">\n</head>'):head;
   const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,url:address,description:desc,
     inLanguage:'ja',dateModified:e.updated||updated,isPartOf:{'@type':'CollectionPage',url},
     about:{'@type':'School',name:e.school,alternateName:short}};

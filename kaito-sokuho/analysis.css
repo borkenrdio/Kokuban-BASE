@@ -23,6 +23,9 @@
 .study-back{font-size:14px;display:inline-block;margin-top:14px}
 .study-calc{margin:18px 0;background:#f3f7fa;border-top:2px solid #1265cb;padding:16px 20px;font:14px/1.7 var(--sans)}
 .study-calc h3{margin:0 0 3px;font-size:17px}
+.study-calc select{font:16px var(--sans);color:var(--ink);background:white;border:1px solid #a0b0c4;padding:6px 12px;margin:4px 0 10px}
+.study-calc .study-inputs:has(label:nth-child(5)){grid-template-columns:repeat(5,1fr)}
+.study-calc .study-inputs:has(label[hidden]){grid-template-columns:repeat(3,1fr)}
 .study-inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
 .study-inputs label{font-size:13px;color:var(--muted)}
 .study-inputs input{display:block;width:100%;margin:4px 0;border:1px solid #a0b0c4;padding:8px;font:600 18px var(--sans);border-radius:3px;color:var(--ink)}
@@ -38,6 +41,9 @@
 }
 @media(max-width:630px){
   .study-index{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px}
+  .study-index.study-three{grid-template-columns:repeat(6,1fr)}
+  .study-index.study-three a{grid-column:span 2}
+  .study-index.study-three a:is(:first-child,:last-child){grid-column:span 3}
   .study-index a{padding:10px 0}
   .study-index a:first-child,.study-index a:last-child{grid-row:1;grid-column:span 2;border-bottom:1px solid #d3dfea}
   .study{font-size:15px;line-height:1.9}
@@ -48,6 +54,6 @@
   .study-steps div{grid-template-columns:6.6em 1fr}
   .study-times div{grid-template-columns:1fr}
   .study-times dd{padding-block:3px}
-  .study-inputs{grid-template-columns:repeat(2,1fr)}
+  .study-inputs,.study-calc .study-inputs:has(label:nth-child(5)),.study-calc .study-inputs:has(label[hidden]){grid-template-columns:repeat(2,1fr)}
   .study-calc{padding:14px}
 }
