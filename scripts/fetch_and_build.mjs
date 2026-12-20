@@ -1905,6 +1905,7 @@ function generateSitemap(articles, newsItems = []) {
   // 記事一覧ページもサイトマップに追加
   xml += `  <url>\n    <loc>${BASE_URL}/article/</loc>\n    <priority>0.9</priority>\n    <changefreq>daily</changefreq>\n  </url>\n`;
 
+  xml += `  <url>\n    <loc>${BASE_URL}/kaito-sokuho/</loc>\n    <priority>0.8</priority>\n    <changefreq>daily</changefreq>\n  </url>\n`;
   const staticPages = [
     'denshikokuban',
     'check',

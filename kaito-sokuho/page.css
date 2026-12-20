@@ -1,0 +1,97 @@
+*{box-sizing:border-box}
+:root{--blue:#103f99;--ink:#122952;--line:#ccd9eb;--muted:#506382}
+body{margin:0;color:var(--ink);font:16px/1.8 "Hiragino Kaku Gothic ProN","Yu Gothic Medium",Meiryo,sans-serif}
+.wrap{width:min(100% - 48px,1000px);margin:auto}
+a{color:var(--blue);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #df672d;outline-offset:4px}
+h1,h2,h3,p,ul{margin:0}
+nav,footer .wrap,.bar,article,.pdfs,summary,li,.search{display:flex;align-items:center;justify-content:space-between}
+nav{height:70px;font-size:14px;font-weight:bold}
+nav a,.brand,.pdfs a,.contact{text-decoration:none}
+.brand{font:bold 25px Arial,sans-serif;letter-spacing:-1px}
+nav span{padding-left:6px}
+.hero{background-color:#f1f7ff;background-image:linear-gradient(#3876c410 1px,transparent 1px),linear-gradient(90deg,#3876c410 1px,transparent 1px);background-size:26px 26px;border-block:1px solid #dae6f9}
+.hero .wrap{position:relative;padding:36px 0 32px}
+.hero img{position:absolute;right:1%;top:50%;transform:translateY(-50%);width:min(31%,314px);height:auto}
+.year{font-weight:bold;letter-spacing:.05em;color:var(--blue);font-size:20px}
+h1{font-size:clamp(42px,5.3vw,60px);line-height:1.35;letter-spacing:.025em;margin:2px 0 12px}
+h1 span{color:var(--blue);position:relative;background:linear-gradient(transparent 80%,#ffe178 80% 95%,transparent 95%)}
+.intro{font-size:16px;max-width:68%;line-break:strict;word-break:keep-all}
+.jump{display:inline-block;font-size:14px;font-weight:bold;margin-top:12px}
+section{margin:44px 0 60px;scroll-margin-top:18px}
+h2{font-size:26px;line-height:1.45;letter-spacing:.025em}
+.bar{padding-bottom:15px;border-bottom:3px solid var(--blue)}
+.bar span{font-size:14px;border:1px solid;padding:1px 6px;border-radius:4px;color:var(--blue);margin-left:12px;vertical-align:middle}
+small,time,.note{font-size:14px;color:var(--muted)}
+article{padding:22px 6px;border-bottom:1px solid var(--line);gap:12px}
+h3{font-size:23px;line-height:1.6}
+em{display:inline-block;font-size:14px;font-style:normal;background:#ecf3ff;color:var(--blue);margin-left:12px;padding:2px 9px;border-radius:4px;vertical-align:middle}
+.pdfs{gap:10px;flex-wrap:wrap;justify-content:flex-start}
+.pdfs a,.contact{background:var(--blue);color:white;display:inline-flex;justify-content:center;align-items:center;font-weight:bold;border-radius:7px;padding:10px 21px;gap:12px;min-height:48px}
+.pdfs a:hover,.contact:hover{background:#215bc1}
+.note{font-size:13px;margin-top:15px}
+#schedule>p:not(.note){margin:10px 0 20px}
+.search{border:1px solid #8aa5cc;border-radius:8px;gap:10px;padding:0 16px;color:var(--muted)}
+.search:focus-within{outline:2px solid var(--blue)}
+input,button{font:inherit;color:var(--ink);background:none;border:0}
+input{min-width:0;flex:1;outline:none;height:53px}
+input::-webkit-search-cancel-button{display:none}
+button{cursor:pointer;font-size:14px;color:var(--blue)}
+.pref{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pref:has([open]){display:block}
+.pref:has([open]) details{margin-bottom:8px}
+details{border:1px solid var(--line);border-radius:7px;overflow:hidden}
+summary{padding:13px 18px;font-weight:bold;cursor:pointer;background:#f4f8ff;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary small{margin:0 auto 0 12px;font-weight:400}
+summary:after{content:'＋';color:var(--blue)}
+details[open] summary:after{content:'−'}
+summary:hover{background:#e8f1ff}
+summary:focus-visible{outline-offset:-4px}
+ul{padding:0;display:grid;grid-template-columns:repeat(2,1fr);column-gap:24px}
+li{padding:9px 18px;border-top:1px solid #e1e8f3;gap:12px;font-size:15px}
+li time{white-space:nowrap}
+#matches{margin-bottom:16px}
+#teachers{display:grid;grid-template-columns:40% 60%;background:#edf4ff;border-radius:14px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pitch{padding:32px}
+.pitch p{font-size:15px;margin:12px 0 18px}
+.pitch b,.more{font-size:14px;color:var(--blue)}
+.pitch h2{margin-top:4px;word-break:keep-all}
+#offer{background:#fff6d9;padding:12px 15px;border-left:4px solid #f8bd28}
+.contact{font-size:15px}.more{margin:12px 0 0 15px;display:inline-block}
+footer{padding:28px 0;border-top:1px solid var(--line);font-size:12px}
+footer .brand{font-size:19px}
+[hidden]{display:none!important}
+@media(max-width:850px){
+article{flex-direction:column;align-items:stretch}
+.pdfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.pdfs a{padding:9px 5px}
+#teachers{display:block}.photo img{height:auto;max-height:310px;object-position:50% 35%}
+.pref{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+.wrap{width:calc(100% - 36px)}
+nav{height:56px;font-size:12px}.brand{font-size:21px}
+.hero .wrap{padding:23px 0}
+.year{font-size:16px}
+h1{font-size:clamp(29px,8.7vw,44px);line-height:1.28;margin:5px 0 16px}
+h1 span{display:table}
+.hero img{width:46%;max-width:185px;top:16px;transform:none;right:0}
+.intro{font-size:14px;max-width:100%;word-break:normal;text-wrap:balance}
+h2{font-size:21px}h3{font-size:19px}
+section{margin:30px 0 42px}.bar{padding-bottom:10px}.bar span{font-size:11px;margin-left:7px}
+article{padding:15px 0;gap:10px}
+small,time{font-size:12px}.note{font-size:12px}
+.pdfs{grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:7px}
+.pdfs a{font-size:15px;gap:6px;min-height:46px}
+em{font-size:12px;margin-left:7px}
+#schedule>p:not(.note){font-size:14px}
+.search{padding:0 10px;gap:4px}
+input{letter-spacing:-.05em}
+summary{padding:11px;font-size:15px}summary small{margin-left:6px}
+ul{grid-template-columns:1fr}
+li{padding:10px 12px;font-size:14px}
+.pitch{padding:20px}.contact{width:100%;padding:10px 4px}.more{margin-left:0}
+footer .brand{font-size:16px}
+}
