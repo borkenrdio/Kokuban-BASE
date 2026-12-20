@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "scripts/**"
+      - "kaito-sokuho/2027/*.pdf"
       - "columns/template.html"
       - "package.json"
       - "package-lock.json"
@@ -43,7 +44,10 @@ jobs:
         run: npm ci
 
       - name: Verify microCMS content remains authoritative
-        run: node --test scripts/tests/cms-source.test.mjs scripts/tests/analytics.test.mjs
+        run: node --test scripts/tests/cms-source.test.mjs scripts/tests/analytics.test.mjs scripts/tests/kaito.test.mjs
+
+      - name: Build exam pages from answer PDFs
+        run: node scripts/build-kaito.mjs
 
       - name: Build content from microCMS
         env:

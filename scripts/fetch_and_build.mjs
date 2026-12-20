@@ -1905,9 +1905,10 @@ function generateSitemap(articles, newsItems = []) {
   // 記事一覧ページもサイトマップに追加
   xml += `  <url>\n    <loc>${BASE_URL}/article/</loc>\n    <priority>0.9</priority>\n    <changefreq>daily</changefreq>\n  </url>\n`;
 
-  xml += `  <url>\n    <loc>${BASE_URL}/kaito-sokuho/</loc>\n    <priority>0.8</priority>\n    <changefreq>daily</changefreq>\n  </url>\n`;
-  for (const {key} of JSON.parse(fs.readFileSync('scripts/kaito-exams.json','utf8')).exams) {
-    xml += `  <url>\n    <loc>${BASE_URL}/kaito-sokuho/2027/${key}/</loc>\n  </url>\n`;
+  const kaito = JSON.parse(fs.readFileSync('scripts/kaito-exams.json','utf8'));
+  xml += `  <url>\n    <loc>${BASE_URL}/kaito-sokuho/</loc>\n    <lastmod>${kaito.updated}</lastmod>\n    <priority>0.8</priority>\n    <changefreq>daily</changefreq>\n  </url>\n`;
+  for (const {key,updated} of kaito.exams) {
+    xml += `  <url>\n    <loc>${BASE_URL}/kaito-sokuho/2027/${key}/</loc>\n    <lastmod>${updated||kaito.updated}</lastmod>\n  </url>\n`;
   }
   const staticPages = [
     'denshikokuban',

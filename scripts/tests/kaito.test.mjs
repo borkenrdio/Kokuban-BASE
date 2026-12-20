@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import {execFileSync} from 'node:child_process';
+
+test('one canonical page per school, with independent exam days and subjects', t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'kaito-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const read=p=>fs.readFileSync(path.join(dir,p),'utf8');
+  const write=(p,s)=>fs.writeFileSync(path.join(dir,p),s);
+  const run=()=>execFileSync(process.execPath,['scripts/build-kaito.mjs'],{cwd:dir});
+  fs.mkdirSync(path.join(dir,'scripts'));
+  for(const name of ['build-kaito.mjs','kaito-template.html','kaito-schedule.txt','kaito-exams.json']){
+    fs.copyFileSync('scripts/'+name,path.join(dir,'scripts',name));
+  }
+  const root='kaito-sokuho/2027/';
+  fs.mkdirSync(path.join(dir,root),{recursive:true});
+  const data=JSON.parse(read('scripts/kaito-exams.json'));
+  data.exams=data.exams.filter(e=>e.sessions);
+  assert.ok(data.exams.length>=8);
+  for(const e of data.exams)delete e.signature;
+  write('scripts/kaito-exams.json',JSON.stringify(data));
+  write('scripts/kaito-answers.json','{}');
+  run();
+  const index=()=>read('kaito-sokuho/index.html');
+  const page=key=>read(root+key+'/index.html');
+  for(const e of data.exams){
+    assert.ok(index().includes('href="/'+root+e.key+'/"'));
+    const html=page(e.key);
+    assert.ok(html.includes(e.short+' 解答速報'));
+    assert.ok(html.includes('rel="canonical" href="https://kokuban-base.com/'+root+e.key+'/"'));
+    assert.doesNotMatch(html,/画面で答え合わせ|解答公開中|<a href="\/kaito-sokuho\/2027\/.*\.pdf"|undefined|@@/);
+    assert.equal((html.match(/<span>未掲載<\/span>/g)||[]).length,e.sessions.reduce((n,s)=>n+Object.keys(s.subjects).length,0));
+  }
+  write(root+'nada-0116-sansu.pdf','%PDF-test-only');
+  run();
+  assert.ok(index().includes('nada-0116-sansu.pdf'));
+  assert.ok(page('nada').includes('解答公開中'));
+  assert.doesNotMatch(page('nada'),/nada-0117-sansu.pdf|画面で答え合わせ/);
+  assert.equal(page('nada').match(/<span>未掲載<\/span>/g).length,4);
+  write(root+'nada-0117-sansu.pdf','%PDF-second-day');
+  write('scripts/kaito-answers.json',JSON.stringify({'nada-0117':{算数:[[['問1','テスト']]]}}));
+  run();
+  const html=page('nada');
+  assert.match(html,/id="nada-0117-sansu"><summary>2日目　算数の解答/);
+  assert.equal(html.match(/<span>未掲載<\/span>/g).length,3);
+  assert.ok(index().includes('nada-0116-sansu.pdf') && index().includes('nada-0117-sansu.pdf'));
+  assert.ok(!page('koyo').includes('テスト'));
+  run();
+  assert.equal(html,page('nada'));
+});

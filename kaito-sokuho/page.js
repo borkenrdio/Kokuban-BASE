@@ -10,11 +10,14 @@ function filter(){
   const raw=normalize(q.value).replace(/2027年度?|解答速報|回答速報|回答|解答|答え|こたえ|pdf|速報/g,'').replace(/^海陽学園/,'海陽').replace(/^かいよう/,'海陽').replace(/^おかやま/,'岡山');
   const sub=raw.match(/算数|国語|理科|社会/)?.[0];
   const term=normalize(sub?raw.replace(sub,''):raw);
+  const matches=name=>normalize(name).includes(term)||normalize(name).replace(/学[園院]中/g,'中').includes(term);
+  const upcoming=document.querySelector('.upcoming');
+  if(upcoming)upcoming.hidden=!!(term||sub);
   clear.hidden=!q.value;
   let count=0;
   let published=0;
   for(const school of schools){
-    const match=normalize(school.querySelector('th').textContent+school.cells[2].textContent).includes(term);
+    const match=matches(school.querySelector('th').textContent+school.cells[2].textContent);
     for(const a of school.querySelectorAll('.pdfs a'))a.hidden=!!sub&&!a.textContent.includes(sub);
     school.hidden=!match||!school.querySelector('.pdfs a:not([hidden])');
     if(!school.hidden)published++;
@@ -24,12 +27,13 @@ function filter(){
   for(const group of groups){
     let n=0;
     for(const li of group.querySelectorAll('li')){
-      li.hidden=!!sub||!normalize(li.dataset.region+li.querySelector('span').textContent+'中').includes(term);
+      const subjectMatch=!sub||!!li.dataset.subjects?.includes(sub);
+      li.hidden=!subjectMatch||!matches(li.dataset.region+li.querySelector('span').textContent+'中'+(li.dataset.alias||''));
       if(!li.hidden)n++;
     }
     count+=n;
     group.hidden=!n;
-    group.open=!!term && !!n;
+    group.open=!!(term||sub) && !!n;
     group.querySelector('small').textContent=n+'校';
   }
   document.querySelector('#schedule').hidden=!count;

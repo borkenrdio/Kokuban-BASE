@@ -168,3 +168,31 @@ footer span,footer a:not(:first-child,:nth-child(3)){padding-left:14px;border-le
   footer .wrap{gap:6px}
   footer a:not(:first-child,:nth-child(3)){padding-left:5px}
 }
+.upcoming{margin-top:21px;border-top:1px solid var(--line);padding-top:13px}
+.upcoming h3{font-size:15px;margin-bottom:7px}
+.upcoming>div{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 8px}
+.upcoming a{font-size:14px;padding:4px 0}
+.school h1 span{white-space:nowrap}
+.state{color:#164f8d;font-size:13px;display:inline-block}
+.plan>p,.release>p{font-size:14px}
+.plan .note,.release .note{font-size:12px}
+.plan .note a{white-space:normal}
+.session{margin-top:17px;scroll-margin-top:14px}
+.session h3,.session dl>div{display:flex;align-items:center;padding:6px 13px;gap:12px}
+.session h3{background:#eef3f7;font-weight:700;font-size:16px}
+.session time{font-size:14px;font-weight:500;margin-left:auto}
+.session dl>div{border-bottom:1px solid var(--line);font-size:14px;min-height:37px}
+.session dt{font-weight:650;width:18%}
+.session dd{color:var(--muted);font-variant-numeric:tabular-nums}
+.session .pdfs{margin-left:auto;display:flex;font-size:13px}
+.session .pdfs a{padding:0}
+@media(max-width:680px){
+  .upcoming>div{grid-template-columns:repeat(2,1fr)}
+  .upcoming a{padding:7px 0}
+  .school h1{font-size:clamp(19px,5.4vw,27px);text-wrap:wrap}
+  .session h3,.session dl>div{padding:8px;gap:5px}
+  .session time,.session dd{font-size:13px}
+  .session dt{width:15%}
+  .session h3{font-size:14px}
+  .session .pdfs a{padding:3px 0}
+}
