@@ -34,9 +34,9 @@ const cards=exams.map(e=>{
     assert(subjects[subject]);
     const path='2027/'+e.key+'-'+subjects[subject]+'.pdf';
     assert(fs.readFileSync(root+'/'+path).subarray(0,5).toString()==='%PDF-');
-    const label=e.school+' '+e.round+' '+subject+' 解答例';
+    const label=e.school+' '+e.round+' '+subject+'解答例';
     pdfs.push({'@type':'ListItem',position:pdfs.length+1,name:label,url:url+path});
-    return '<a href="./'+path+'" aria-label="'+label+' PDFを開く" target="_blank" rel="noopener">'+subject+'<svg width="16" height="16" aria-hidden="true"><use href="#doc"/></svg></a>';
+    return '<a href="./'+path+'" aria-label="'+label+' PDFを開く" target="_blank" rel="noopener">'+subject+'解答<svg width="16" height="16" aria-hidden="true"><use href="#doc"/></svg></a>';
   }).join('\n');
   return '<article><div><time datetime="'+e.date+'">'+date(e.date)+'</time><h3>'+e.school+'<em>'+e.round+'</em></h3></div><div class="pdfs">'+links+'</div></article>';
 }).join('\n');
