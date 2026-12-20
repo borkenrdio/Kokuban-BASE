@@ -28,7 +28,7 @@ function filter(){
     let n=0;
     for(const li of group.querySelectorAll('li')){
       const subjectMatch=!sub||!!li.dataset.subjects?.includes(sub);
-      li.hidden=!subjectMatch||!matches(li.dataset.region+li.querySelector('span').textContent+'中'+(li.dataset.alias||''));
+      li.hidden=!subjectMatch||!matches(li.dataset.region+li.querySelector('span').textContent+' '+(li.dataset.alias||''));
       if(!li.hidden)n++;
     }
     count+=n;

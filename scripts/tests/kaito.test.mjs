@@ -12,7 +12,7 @@ test('one canonical page per school, with independent exam days and subjects', t
   const write=(p,s)=>fs.writeFileSync(path.join(dir,p),s);
   const run=()=>execFileSync(process.execPath,['scripts/build-kaito.mjs'],{cwd:dir});
   fs.mkdirSync(path.join(dir,'scripts'));
-  for(const name of ['build-kaito.mjs','kaito-template.html','kaito-schedule.txt','kaito-exams.json']){
+  for(const name of ['build-kaito.mjs','kaito-template.html','kaito-schedule.txt','kaito-exams.json','kaito-photos.json']){
     fs.copyFileSync('scripts/'+name,path.join(dir,'scripts',name));
   }
   const root='kaito-sokuho/2027/';
@@ -29,7 +29,10 @@ test('one canonical page per school, with independent exam days and subjects', t
   for(const e of data.exams){
     assert.ok(index().includes('href="/'+root+e.key+'/"'));
     const html=page(e.key);
-    assert.ok(html.includes(e.short+' 解答速報'));
+    assert.ok(html.includes(e.school+' 解答速報'));
+    assert.ok(html.includes('2027年度 '+e.school+'の入試解答を速報します。'));
+    assert.doesNotMatch(html,/独自の解答|学校公式|12時間以内|問題を入手/);
+    assert.ok(!e.source||!html.includes(e.source));
     assert.ok(html.includes('rel="canonical" href="https://kokuban-base.com/'+root+e.key+'/"'));
     assert.doesNotMatch(html,/画面で答え合わせ|解答公開中|<a href="\/kaito-sokuho\/2027\/.*\.pdf"|undefined|@@/);
     assert.equal((html.match(/<span>未掲載<\/span>/g)||[]).length,e.sessions.reduce((n,s)=>n+Object.keys(s.subjects).length,0));

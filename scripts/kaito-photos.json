@@ -1,0 +1,66 @@
+{
+  "okayama-b": {
+    "by": "メルビル",
+    "year": 2013,
+    "license": "3.0",
+    "file": "OKAYAMA-HIGHSCHOOL-1.jpg"
+  },
+  "kaiyo-1": {
+    "by": "Malts y",
+    "year": 2012,
+    "license": "3.0",
+    "file": "Kaiyo_Academy_Facade.jpg"
+  },
+  "nada": {
+    "by": "Saoyagi2",
+    "year": 2011,
+    "license": "CC0",
+    "file": "NADA_Junior_and_Senior_High_School.jpg"
+  },
+  "koyo": {
+    "by": "KishujiRapid",
+    "year": 2016,
+    "license": "4.0",
+    "file": "Koyo_Gakuin_junior_high_school.JPG"
+  },
+  "kobe-jogakuin": {
+    "tiles": [
+      "kobe-jogakuin-0-0",
+      "kobe-jogakuin-0-1",
+      "kobe-jogakuin-1-0",
+      "kobe-jogakuin-1-1"
+    ]
+  },
+  "rakusei": {
+    "by": "Bakkai",
+    "year": 2008,
+    "license": "3.0",
+    "file": "Rakusei.jpg"
+  },
+  "takatsuki": {
+    "by": "Rapwind",
+    "year": 2007,
+    "license": "3.0",
+    "file": "Takatsukihighschool1.JPG"
+  },
+  "osaka-seiko": {
+    "by": "KishujiRapid",
+    "year": 2014,
+    "license": "3.0",
+    "file": "Osaka_Seikou_Gakuin_junior_high_school_and_high_school.JPG"
+  },
+  "nishiyamato": {
+    "tiles": [
+      "nishiyamato-1-0",
+      "nishiyamato-1-1",
+      "nishiyamato-2-0",
+      "nishiyamato-2-1"
+    ]
+  },
+  "todaiji": {
+    "by": "Kazukiokumura",
+    "year": 2008,
+    "license": "3.0",
+    "file": "Todaiji_High_School-002.jpg"
+  }
+}
