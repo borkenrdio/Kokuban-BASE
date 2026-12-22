@@ -2190,17 +2190,17 @@
     }
   },
   "https://kokuban-base.com/support/": {
-    "fetchedAt": "2026-09-23T08:50:07.514Z",
+    "fetchedAt": "2026-12-22T16:41:37.111Z",
     "metadata": {
       "url": "https://kokuban-base.com/support/",
       "host": "kokuban-base.com",
-      "title": "ご利用ガイド | 電子黒板の相談から導入・活用までの流れ - Kokuban BASE",
-      "description": "電子黒板の選定・購入・導入後の活用まで、Kokuban BASEが一つの窓口でサポートします。",
+      "title": "ご利用ガイド | 電子黒板のご相談から導入までの流れ - Kokuban BASE",
+      "description": "Kokuban BASEのご利用ガイドです。まずはオンラインにて1時間程度、教育現場における電子黒板の活用方法や機能、導入のメリット・デメリットをご説明いたします。実機のご体験からご購入・リース契約まで、情報収集の段階からお気軽にご相談ください。",
       "image": "https://kokuban-base.com/assets/ogp-support.png"
     }
   },
   "https://kokuban-base.com/school/": {
-    "fetchedAt": "2026-09-23T08:50:07.539Z",
+    "fetchedAt": "2026-12-22T16:41:37.118Z",
     "metadata": {
       "url": "https://kokuban-base.com/school/",
       "host": "kokuban-base.com",
@@ -2210,12 +2210,12 @@
     }
   },
   "https://kokuban-base.com/juku/": {
-    "fetchedAt": "2026-09-23T08:50:07.539Z",
+    "fetchedAt": "2026-12-22T16:41:37.124Z",
     "metadata": {
       "url": "https://kokuban-base.com/juku/",
       "host": "kokuban-base.com",
-      "title": "学習塾向け電子黒板の導入支援 | リース月々定額・1教室から - Kokuban BASE",
-      "description": "学習塾向けに、機種選定から月々定額のリース導入、授業活用まで支援。塾を運営する会社ならではの目線でご提案します。",
+      "title": "学習塾の電子黒板はどれがいい？5ブランド比較・購入・リース相談｜Kokuban BASE",
+      "description": "学習塾の電子黒板選びを、2020年から自社塾で使うKokuban BASEがサポート。主要5ブランドの書き心地・サイズ・機能・費用を比較し、自塾に合う一台をご提案。購入・リース、導入後の教材・AI活用まで相談できます。",
       "image": "https://kokuban-base.com/assets/ogp-juku.png"
     }
   },
