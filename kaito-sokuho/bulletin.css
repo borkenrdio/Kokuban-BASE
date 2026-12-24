@@ -66,8 +66,6 @@
 }
 .exam-info {gap:14px}
 .emblem {display:block;flex:none;width:48px;height:44px;background:center/contain no-repeat}
-.okayama-b {background-image:url(campus/okayama-b-logo.png);background-size:auto 100%;background-position:left}
-.kaiyo-1 {background-image:url(campus/kaiyo-1-logo.png)}
 .school-name {gap:10px;flex-wrap:wrap;row-gap:3px}
 .school-name h3 {font-size:clamp(21px,2vw,26px);line-height:1.35;letter-spacing:.01em}
 .key-link:hover,.exam-links a:hover,.guide-list a:hover,.history a:hover,.calendar a:hover {text-decoration:underline}
@@ -144,7 +142,11 @@
 .guide-list>div+div {border-top:1px solid var(--line)}
 .guide-list a {padding-block:10px;font-size:15px}
 .guide-list a:first-child {color:var(--ink)}
-.guide-list a:last-child {display:flex;align-items:center;gap:8px;font-size:14px}
+.guide-list a:last-child {display:flex;width:100%;align-items:center;gap:9px;font-size:15px}
+.guide-list .emblem {height:32px;width:32px;grid-row:auto}
+.guide-list small {margin-left:auto;font-size:13px;color:#455f80;font-weight:500;text-align:right}
+@media(max-width:390px){.guide-list a:last-child {gap:5px}
+@media(max-width:355px){.guide-list a:last-child {font-size:13px}.guide-list .emblem{width:26px;height:26px}}.guide-list small{font-size:12px;white-space:nowrap}}
 .bulletin-rail {border-left:1px solid var(--line);padding-left:24px}
 .history summary,#dates h2 {font-size:19px}
 .history summary {display:flex;align-items:center;gap:9px;min-height:32px}
@@ -204,7 +206,7 @@
   .answer-files .pdfs a {min-height:48px;gap:5px;font-size:16px}
   .exam-links {margin-top:12px;gap:0 14px;justify-content:space-between}
   .exam-links a {font-size:14px;min-height:44px;gap:5px}
-  .exam-links a:first-child {width:100%;border-bottom:1px solid var(--line);justify-content:space-between}
+  .exam-links a {flex:auto;justify-content:center}
   #schedule,#analysis {margin-top:26px}
   .pref summary {padding-inline:6px 9px}
   .pref summary small {gap:7px}

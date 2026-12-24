@@ -47,14 +47,14 @@ test('one canonical page per school, with independent exam days and subjects', t
     assert.ok(html.includes('より順次公開予定'));
     assert.equal((html.match(/class="round-block"/g)||[]).length,e.sessions.length);
     assert.ok(html.indexOf('id="check"')<html.indexOf('id="study"'));
-    assert.ok(html.indexOf('id="study"')<html.indexOf('id="study-score"'));
+    assert.doesNotMatch(html,/study-score|得点計算|自己採点/);
   }
   write(root+'nada-0116-sansu.pdf','%PDF-test-only');
   run();
   assert.ok(index().includes('nada-0116-sansu.pdf'));
   assert.match(index(),/1 \/ 3科目公開/);
   assert.match(index(),/href="#exam-nada-0116">灘中学校 1日目<span>算数の解答を掲載/);
-  assert.match(index(),/nada\/#study-score/);
+  assert.match(index(),/nada\/#study"/);
   const firstUpdate=JSON.parse(read('scripts/kaito-exams.json')).exams.find(e=>e.key==='nada').sessions[0].pdfUpdates.算数;
   assert.match(firstUpdate.at,/^\d{4}-\d\d-\d\dT\d\d:\d\d$/);
   assert.ok(page('nada').includes('1 / 3科目公開'));
@@ -72,7 +72,7 @@ test('one canonical page per school, with independent exam days and subjects', t
   run();
   assert.equal(html,page('nada'));
   const guide=()=>page('rakusei');
-  assert.match(guide(),/洛星中学校の入試対策と過去問分析/);
+  assert.match(guide(),/洛星中学校の例年の出題傾向と入試対策/);
   assert.doesNotMatch(page('nada'),/rakusei-score/);
   for(const [,id] of guide().matchAll(/href="#(study[\w-]*)"/g))assert.ok(guide().includes('id="'+id+'"'));
   write(root+'rakusei-0116-sansu.pdf','%PDF-test-only');

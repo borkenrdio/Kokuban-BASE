@@ -147,7 +147,7 @@ function buildSchool(e){
   const {image,credit}=campus(e);
   const guidePath='scripts/kaito-analysis/'+e.key+'.html';
   const guide=fs.existsSync(guidePath)?read(guidePath).trim():'';
-  const schoolHead=head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=school3">\n<script src="/kaito-sokuho/study-score.js?v=school3" defer></script>\n</head>');
+  const schoolHead=head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=school4">\n</head>');
   const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,url:address,description:desc,
     inLanguage:'ja',dateModified:e.updated||updated,isPartOf:{'@type':'CollectionPage',url},
     about:{'@type':'School',name:e.school,alternateName:short}};
@@ -176,8 +176,7 @@ const results=publishedRounds.map(({school:e,key,session,available,target})=>{
   const firstAnswer=available.find(a=>answers[key]?.[a.sub]);
   const checkTarget=e.sessions&&firstAnswer?key+'-'+subjects[firstAnswer.sub]:'check';
   const check=firstAnswer?`<a href="${schoolURL(e)}#${checkTarget}">画面で答え合わせ</a>`:'';
-  const analysis=hasGuide(e)?`<a class="analysis" href="${schoolURL(e)}#study">入試分析・解説</a>
-    <a href="${schoolURL(e)}#study-score">自己採点・得点計算</a>`:'';
+  const analysis=hasGuide(e)?`<a class="analysis" href="${schoolURL(e)}#study">入試分析・解説</a>`:'';
   return `<article class="answer-row" id="exam-${key}" aria-labelledby="name-${key}">
   <div class="exam-info">
     ${mark}
@@ -194,7 +193,7 @@ const results=publishedRounds.map(({school:e,key,session,available,target})=>{
 });
 const cards=results.join('\n');
 const guides=exams.filter(hasGuide).map(e=>
-  `<div><a href="${schoolURL(e)}#study">${e.school}</a><a href="${schoolURL(e)}#study-score" aria-label="${e.school}の得点計算">得点計算</a></div>`).join('\n');
+  `<div><a href="${schoolURL(e)}#study"><span class="emblem ${e.emblem}" aria-hidden="true"></span>${e.school}<small>${e.sessions?"例年の傾向":"2027年度 "+e.round}</small></a></div>`).join('\n');
 
 const byDay=new Map();
 for(const {school,session,available,key} of allRounds){
@@ -231,7 +230,7 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',inLanguag
 let html=template;
 const tokens={home:'#top',base:'',analysisLink:'#analysis',title,desc,url,schema:JSON.stringify(schema),
   cards,schedule,guides,calendar,history,lastUpdate,
-  listStyles:'\n<link rel="stylesheet" href="/kaito-sokuho/bulletin.css?v=exam-news1">'};
+  listStyles:'\n<link rel="stylesheet" href="/kaito-sokuho/bulletin.css?v=school4">'};
 html=html.replace(/@@(\w+)@@/g,(_,key)=>{assert(key in tokens);return tokens[key]});
 fs.writeFileSync(root+'/index.html',html);
 if(changed)fs.writeFileSync('scripts/kaito-exams.json',JSON.stringify({updated,exams},null,2).replace(/\[\s+(\d+),\s+(\d+)\s+\]/g,'[$1, $2]')+'\n');

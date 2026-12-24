@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+const read = path => fs.readFileSync(path, 'utf8');
+const {exams} = JSON.parse(read('scripts/kaito-exams.json'));
+const page = key => read('kaito-sokuho/2027/' + key + '/index.html');
+const index = read('kaito-sokuho/index.html');
+
+test('all schools have crests, usable navigation and no score entry or calculator scripts',()=>{
+  const css=read('kaito-sokuho/emblems.css');
+  for(const [,file] of css.matchAll(/url\(([^)]+)\)/g))assert.ok(fs.existsSync('kaito-sokuho/'+file),file);
+  const removed=/study-score|rakusei-score|自己採点|得点計算|type="number"|data-score-school/;
+  assert.doesNotMatch(index,removed);
+  for(const {key,school,emblem,announcement} of exams){
+    const html=page(key);
+    assert.ok(emblem && css.includes('.emblem.'+emblem+'{'),key);
+    assert.ok(index.includes('class="emblem '+emblem+'"'),key);
+    assert.ok(html.includes('class="crest emblem '+emblem+'"'),key);
+    assert.ok(html.includes(school) && html.includes('合格発表'));
+    if(announcement)assert.ok(html.includes(announcement));
+    assert.doesNotMatch(html,removed);
+    for(const [,id] of html.matchAll(/href="#([\w-]+)"/g)){
+      assert.equal(html.split('id="'+id+'"').length,2,key+' '+id);
+    }
+    const guide=read('scripts/kaito-analysis/'+key+'.html');
+    for(const [,text] of guide.matchAll(/<p>(.*?)<\/p>/g))assert.ok(html.includes(text),key);
+    assert.equal(guide.includes('id="study-social"'),!['nada','koyo'].includes(key));
+    assert.ok(html.indexOf('id="check"')<html.indexOf('id="study"'));
+    assert.ok(html.indexOf('id="study-title"')<html.indexOf('class="topics"'));
+  }
+});
+test('published answers and prior-year comparisons are kept distinct',()=>{
+  const okayama=page('okayama-b');
+  assert.match(okayama,/2027年度 岡山中学校 B方式の特徴/);
+  assert.match(okayama,/2026年度.*水の体積.*2027年度.*影/);
+  assert.match(page('nada'),/例年の出題傾向/);
+  for(const html of [okayama,page('kaiyo-1')]){
+    assert.equal(html.match(/class="answer-subject /g).length,4);
+    assert.equal(html.match(/\.pdf" target="_blank"/g).length,4);
+    assert.ok(html.includes('全4科目公開済み'));
+    assert.ok(html.includes('class="fraction"'));
+    assert.ok(html.includes('class="explanation"'));
+  }
+});

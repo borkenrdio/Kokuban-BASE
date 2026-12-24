@@ -73,6 +73,7 @@
     },
     {
       "key": "nada",
+      "emblem": "nada",
       "name": "灘",
       "school": "灘中学校",
       "short": "灘中",
@@ -104,6 +105,7 @@
     },
     {
       "key": "koyo",
+      "emblem": "koyo",
       "name": "甲陽学院",
       "school": "甲陽学院中学校",
       "short": "甲陽学院中",
@@ -135,6 +137,7 @@
     },
     {
       "key": "kobe-jogakuin",
+      "emblem": "kobe-jogakuin",
       "name": "神戸女学院",
       "school": "神戸女学院中学部",
       "short": "神戸女学院中学部",
@@ -159,6 +162,7 @@
     },
     {
       "key": "rakusei",
+      "emblem": "rakusei",
       "name": "洛星",
       "school": "洛星中学校",
       "short": "洛星中",
@@ -193,6 +197,7 @@
     },
     {
       "key": "takatsuki",
+      "emblem": "takatsuki",
       "name": "高槻",
       "school": "高槻中学校",
       "short": "高槻中",
@@ -228,6 +233,7 @@
     },
     {
       "key": "osaka-seiko",
+      "emblem": "osaka-seiko",
       "name": "大阪星光学院",
       "school": "大阪星光学院中学校",
       "short": "大阪星光学院中",
@@ -252,6 +258,7 @@
     },
     {
       "key": "nishiyamato",
+      "emblem": "nishiyamato",
       "name": "西大和学園",
       "school": "西大和学園中学校",
       "short": "西大和学園中",
@@ -276,6 +283,7 @@
     },
     {
       "key": "todaiji",
+      "emblem": "todaiji",
       "name": "東大寺学園",
       "school": "東大寺学園中学校",
       "short": "東大寺学園中",

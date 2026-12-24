@@ -1,0 +1,24 @@
+.emblem.okayama-b{background-image:url(campus/okayama-b-logo.png);background-size:auto 100%;background-position:left}
+.emblem.kaiyo-1{background-image:url(campus/kaiyo-1-logo.png)}
+/* https://www.nada.ac.jp/images/chugaku3.png */
+.emblem.nada{background-image:url(campus/nada-logo.png)}
+/* https://www.koyo.ac.jp/img/junior_logo.png */
+.emblem.koyo{background-image:url(campus/koyo-logo.png)}
+/* https://www.kobejogakuin-h.ed.jp/img/annai/kousyou.jpg */
+.emblem.kobe-jogakuin{background-image:url(campus/kobe-jogakuin-logo.jpg)}
+/* https://www.takatsuki.ed.jp/media/2022/04/1f51e9b8bb94194299d2ffe2d2b694ba.png */
+.emblem.takatsuki{background-image:url(campus/takatsuki-logo.png);background-position:left;background-size:auto 100%;aspect-ratio:1;width:auto}
+/* https://www.rakusei.ac.jp/dist/img/loader-logo.svg */
+.emblem.rakusei{background-image:url(campus/rakusei-logo.svg);background-position:left;background-size:auto 100%;aspect-ratio:1;width:auto}
+/* https://www.osakaseiko.ac.jp/wp/wp-content/uploads/cropped-logo_seiko-192x192.png */
+.emblem.osaka-seiko{background-image:url(campus/osaka-seiko-logo.png)}
+/* https://www.js.tdj.ac.jp/cms/wp-content/themes/tmpl/img/upload/favicon.png */
+.emblem.todaiji{background-image:url(campus/todaiji-logo.png)}
+/* https://www.nishiyamato.ed.jp/assets/images/introduction/koushou.png */
+.emblem.nishiyamato{background-image:url(campus/nishiyamato-logo.png)}
+.crest.emblem{background-color:white;border-radius:10px;box-shadow:0 0 0 4px white}
+.heading:has(.crest){gap:15px}
+@media(max-width:630px){
+  .heading:has(.crest){gap:11px}
+  .heading:has(.crest) h1{font-size:min(5.1vw,28px)}
+}

@@ -3,13 +3,11 @@ main.wrap{--navy:#10274b;--blue:#0b4ca9;--rim:#d4e0ed;--pale:#f3f8fe;color:var(-
 .content section{margin-top:30px}
 .content section>h2{font-size:23px;line-height:1.45;border-left:5px solid #1264ce;padding-left:12px;margin:0 0 15px}
 .exam-hero{padding:21px 24px 16px;background:linear-gradient(115deg,#f4f9ff,#e5f2ff);border:1px solid #c9def7;border-radius:15px}
-.heading,.release-line,.dates,.dates>div,.round-block h3,.subtotal,.pending{display:flex;align-items:center;gap:12px}
+.heading,.release-line,.dates,.dates>div,.round-block h3,.pending{display:flex;align-items:center;gap:12px}
 .heading p{font-weight:700;color:var(--blue);font-size:15px;margin-bottom:4px}
 .heading h1{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;font-size:clamp(29px,2.8vw,38px);line-height:1.4}
 .heading h1 span{font-size:.65em;color:#2b507d}
 .crest{flex:none;width:76px;height:76px;background:center / contain no-repeat}
-.crest.okayama-b{background-image:url(campus/okayama-b-logo.png);background-size:auto 100%;background-position:left}
-.crest.kaiyo-1{background-image:url(campus/kaiyo-1-logo.png)}
 .release-line{flex-wrap:wrap;gap:6px 10px;margin:15px 0 12px}
 .release-line small{color:#425875;margin-left:auto;font-size:14px}
 .state-label{background:#fff;color:#10509c;border-radius:6px;padding:4px 10px;font-weight:700;font-size:14px}
@@ -27,7 +25,7 @@ main.wrap{--navy:#10274b;--blue:#0b4ca9;--rim:#d4e0ed;--pale:#f3f8fe;color:var(-
 .kokugo{--tint:#ffebed;--accent:#b12645}
 .rika{--tint:#e3f7ef;--accent:#087452}
 .shakai{--tint:#fff0d8;--accent:#9b4c00}
-.answer-subject,.round-block,.calculator,.side-jumps,.topics{border:1px solid var(--rim);border-radius:12px;background:white}
+.answer-subject,.round-block,.side-jumps,.topics{border:1px solid var(--rim);border-radius:12px;background:white}
 .answer-subject{position:relative;margin:9px 0;box-shadow:0 2px 4px #14366208}
 .answer-subject summary,.pending{height:62px;color:var(--blue);font-size:16px;padding:0 132px 0 14px;gap:10px;justify-content:flex-end}
 .answer-subject summary b,.pending b,.topics b{color:var(--accent);background:var(--tint);padding:5px 18px;font-size:17px;border-radius:7px;margin-right:auto;white-space:nowrap}
@@ -62,7 +60,6 @@ main.wrap{--navy:#10274b;--blue:#0b4ca9;--rim:#d4e0ed;--pale:#f3f8fe;color:var(-
 .exam-subjects dt{font-weight:bold;color:var(--accent)}
 .exam-subjects dd,.exam-note{font-size:14px}
 .exam-note{color:#415879;margin-top:10px}
-.calculator{padding:20px;box-shadow:0 4px 15px #153e780b;border-top:3px solid #1e60ba}
 .modes{border:none;padding:4px;margin:0 0 12px;display:flex;gap:4px;background:#eaf1fa;border-radius:10px;min-inline-size:0}
 .modes legend{position:absolute;clip-path:inset(100%)}
 .modes label{flex:1 0 auto;position:relative;cursor:pointer}
@@ -70,27 +67,6 @@ main.wrap{--navy:#10274b;--blue:#0b4ca9;--rim:#d4e0ed;--pale:#f3f8fe;color:var(-
 .modes span{display:block;text-align:center;line-height:1.45;padding:10px 2px;border-radius:7px;font-weight:bold;font-size:15px}
 .modes :checked+span{color:white;background:var(--blue);box-shadow:0 2px 4px #11386726}
 .modes :focus-visible+span{outline:3px solid #e58717}
-.score-group h3{font-size:16px;margin:12px 0 5px}
-.score-group+.score-group{margin-top:15px;border-top:1px solid var(--rim)}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}
-.fields label{font-weight:bold;font-size:16px;max-width:235px}
-.fields small,.calculator>small{font-weight:400;color:var(--muted);font-size:13px}
-.fields input{display:block;width:100%;padding:7px 10px;margin-top:4px;border:1px solid #9eb5d0;border-radius:7px;font:700 20px/1.45 var(--sans);color:var(--navy)}
-.fields input:focus{outline:2px solid #3178d1;outline-offset:1px}
-.calculator output{display:block;font-size:15px;text-align:center;background:var(--pale);border-radius:10px;color:#244368;margin:16px 0 5px;padding:14px;font-weight:600}
-.total{display:block;font-size:20px;line-height:1.4;margin:0 0 8px}
-.total strong{font:800 46px/1.3 var(--sans);color:var(--blue)}
-.adopted{display:block;color:#076d55;font-size:18px;margin-bottom:5px}
-.subtotal{justify-content:space-between;font-weight:400;border-top:1px solid var(--rim);padding:7px 2px 0;margin-top:7px}
-.best b{color:#066b53}
-.caution{font-weight:700;color:#874701;margin-bottom:12px}
-.comparison{margin:0 0 15px}
-.comparison div{display:grid;grid-template-columns:6em auto;border-bottom:1px solid var(--rim);font-size:15px}
-.comparison dt,.comparison dd{padding:8px}
-.comparison dt{background:var(--pale);font-weight:700}
-.rules{font-size:15px;line-height:1.85}
-.rules summary{color:var(--blue);justify-content:space-between;gap:10px;padding:14px 3px 8px}
-.rules p+p{margin-top:8px}
 .school-info{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .school-info .dates{display:grid;margin-top:8px}
 .school-info .dates dt{min-width:4em}
@@ -100,7 +76,15 @@ main.wrap{--navy:#10274b;--blue:#0b4ca9;--rim:#d4e0ed;--pale:#f3f8fe;color:var(-
 .topics a:after,.side-jumps>a:after{content:"›";color:#4471aa;font:22px/1 Arial;margin-left:auto}
 .topics a+a,.side-jumps>a:not(:first-of-type){border-top:1px solid #e6edf5}
 .topics b{font-size:15px;padding:4px 13px}
-.content #study-title{border:0;padding:0;font-size:21px}
+.content #study-title{font-size:22px;text-wrap:balance}
+.study .year-diff b{color:#485770}
+.study .year-diff b:last-child{color:var(--blue)}
+@media(max-width:630px){
+  .study dl.year-diff div{grid-template-columns:1fr}
+  .study .year-diff dd{line-height:1.85}
+  .study .year-diff b{display:block}
+  .study .year-diff b:last-child{margin-top:6px}
+}
 .study{font-size:16px;line-height:1.95;line-break:strict;overflow-wrap:anywhere;color:#1d304b}
 .study h2 span{font-size:.82em;margin-left:1em}
 .study h3{font-size:1.12em;line-height:1.6;margin:22px 0 8px;color:#104c90}
@@ -153,7 +137,7 @@ main.wrap{--navy:#10274b;--blue:#0b4ca9;--rim:#d4e0ed;--pale:#f3f8fe;color:var(-
   .heading{gap:9px}
   .crest{width:46px;height:46px}
   .heading p{font-size:13px;margin-bottom:2px}
-  .heading h1{font-size:clamp(19px,5.5vw,29px);gap:5px;letter-spacing:0}
+  .heading h1{font-size:clamp(18px,5.25vw,29px);gap:5px;letter-spacing:0}
   .heading h1 span{font-size:.62em}
   .release-line{margin:10px 0;gap:5px}
   .release-line small{font-size:12px;margin:0}
@@ -175,13 +159,6 @@ main.wrap{--navy:#10274b;--blue:#0b4ca9;--rim:#d4e0ed;--pale:#f3f8fe;color:var(-
   .exam-subjects{grid-template-columns:repeat(2,1fr)}
   .exam-subjects>div{padding:6px 2px}
   .exam-subjects dd{font-size:13px}
-  .score .calculator{padding:12px}
-  .fields{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .fields input{font-size:18px;padding:6px 8px}
-  .modes{flex-wrap:wrap}
-  .modes span,.calculator output,.comparison div{font-size:14px}
-  .calculator output{padding:10px 8px}
-  .total strong{font-size:40px}
   .topics a{padding:10px;gap:9px;font-size:15px}
   .topics b{font-size:14px;padding:5px 9px}
   .school-info{display:block}
@@ -195,7 +172,7 @@ main.wrap{--navy:#10274b;--blue:#0b4ca9;--rim:#d4e0ed;--pale:#f3f8fe;color:var(-
   .study-times dd{padding-block:3px}
 }
 @media(max-width:360px){
-  .heading h1{font-size:5.25vw}
+  .heading h1{font-size:5.05vw}
   .heading p{font-size:12px}
   .exam-hero{padding:11px}
   .answer-subject summary b{padding-inline:8px}

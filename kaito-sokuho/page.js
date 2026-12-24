@@ -65,3 +65,30 @@ const expire=()=>{document.getElementById('offer').hidden=Date.now()>=Date.parse
 expire();
 window.addEventListener('pageshow',expire);
 document.addEventListener('visibilitychange',expire);
+
+// Only the schedule selector and links to individual solutions need scripting.
+function initSchoolPage(){
+  const dates = document.querySelector('#check .modes');
+  const rounds = document.querySelectorAll('#check [data-round]');
+  function showRound(day){
+    for(const radio of dates.querySelectorAll('input'))radio.checked=radio.value===day;
+    for(const panel of rounds)panel.hidden=panel.dataset.round!==day;
+  }
+  function jump(){
+    const target=document.getElementById(location.hash.slice(1));
+    if(!target)return;
+    const round=target.closest('[data-round]');
+    if(round && dates)showRound(round.dataset.round);
+    const answer=target.matches('.answer-subject details');
+    if(answer)target.open=true;
+    if(round||answer)target.scrollIntoView();
+  }
+  if(dates){
+    dates.hidden=false;
+    showRound(dates.querySelector('input:checked').value);
+    dates.addEventListener('change',event=>showRound(event.target.value));
+  }
+  window.addEventListener('hashchange',jump);
+  jump();
+}
+if(document.getElementById('check'))initSchoolPage();
