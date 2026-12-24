@@ -225,7 +225,7 @@ const desc='2027年度の中学入試の解答を学校別・科目別に速報�
 const schema={'@context':'https://schema.org','@type':'CollectionPage',inLanguage:'ja',name:title,description:desc,url,dateModified:updated,mainEntity:{'@type':'ItemList',itemListElement:pdfs}};
 let html=template;
 const tokens={home:'#top',homeLabel:'解答速報',timing,plan:'#schedule',title,desc,url,schema:JSON.stringify(schema),cards,schedule,featured};
-tokens.listStyles='\n<link rel="stylesheet" href="/kaito-sokuho/bulletin.css?v=1">';
+tokens.listStyles='\n<link rel="stylesheet" href="/kaito-sokuho/bulletin.css?v=2">';
 tokens.scriptVersion='bulletin1';
 tokens.sidebarPromo=promo;
 tokens.isoDate=updated;
