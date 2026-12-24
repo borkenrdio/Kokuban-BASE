@@ -45,6 +45,8 @@ test('one canonical page per school, with independent exam days and subjects', t
     assert.doesNotMatch(html,/画面で答え合わせ|解答公開中|<a href="\/kaito-sokuho\/2027\/.*\.pdf"|undefined|@@/);
     assert.doesNotMatch(html,/未掲載/);
     assert.ok(html.includes('より順次公開予定'));
+    assert.equal((html.match(/class="pdf-download" disabled/g)||[]).length,e.sessions.reduce((n,r)=>n+Object.keys(r.subjects).length,0));
+    assert.doesNotMatch(html,/class="pdf-download" href/);
     assert.equal((html.match(/class="round-block"/g)||[]).length,e.sessions.length);
     assert.ok(html.indexOf('id="check"')<html.indexOf('id="study"'));
     assert.doesNotMatch(html,/study-score|得点計算|自己採点/);
@@ -58,14 +60,16 @@ test('one canonical page per school, with independent exam days and subjects', t
   const firstUpdate=JSON.parse(read('scripts/kaito-exams.json')).exams.find(e=>e.key==='nada').sessions[0].pdfUpdates.算数;
   assert.match(firstUpdate.at,/^\d{4}-\d\d-\d\dT\d\d:\d\d$/);
   assert.ok(page('nada').includes('1 / 3科目公開'));
+  assert.equal(page('nada').match(/class="pdf-download" href/g).length,1);
+  assert.match(page('nada'),/nada-0116-sansu\.pdf" download/);
   assert.doesNotMatch(page('nada'),/nada-0117-sansu.pdf|画面で答え合わせ/);
-  assert.equal(page('nada').match(/公開予定<\/div>/g).length,4);
+  assert.equal(page('nada').match(/class="pdf-download" disabled/g).length,4);
   write(root+'nada-0117-sansu.pdf','%PDF-second-day');
   write('scripts/kaito-answers.json',JSON.stringify({'nada-0117':{算数:[[['問1','テスト']]]}}));
   run();
   const html=page('nada');
-  assert.match(html,/id="nada-0117-sansu"><summary><b>算数<\/b><span class="reveal">解答を見る/);
-  assert.equal(html.match(/公開予定<\/div>/g).length,3);
+  assert.match(html,/id="nada-0117-sansu"><summary><b>2日目 算数<\/b><span class="reveal">解答を見る/);
+  assert.equal(html.match(/class="pdf-download" disabled/g).length,3);
   assert.ok(index().includes('nada-0116-sansu.pdf') && index().includes('nada-0117-sansu.pdf'));
   assert.ok(!page('koyo').includes('テスト'));
   assert.deepEqual(JSON.parse(read('scripts/kaito-exams.json')).exams.find(e=>e.key==='nada').sessions[0].pdfUpdates.算数,firstUpdate);

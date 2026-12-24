@@ -27,17 +27,28 @@ test('all schools have crests, usable navigation and no score entry or calculato
     for(const [,text] of guide.matchAll(/<p>(.*?)<\/p>/g))assert.ok(html.includes(text),key);
     assert.equal(guide.includes('id="study-social"'),!['nada','koyo'].includes(key));
     assert.ok(html.indexOf('id="check"')<html.indexOf('id="study"'));
-    assert.ok(html.indexOf('id="study-title"')<html.indexOf('class="topics"'));
+    const subjectIds=['study-math','study-jp','study-science'];
+    if(!['nada','koyo'].includes(key))subjectIds.push('study-social');
+    const positions=['study-title',...subjectIds].map(id=>html.indexOf('id="'+id+'"'));
+    assert.ok(positions[0]>0);
+    assert.deepEqual(positions,[...positions].sort((a,b)=>a-b),key);
+    assert.doesNotMatch(html,/class="topics"/);
+    for(const id of subjectIds)assert.ok(html.includes('href="#'+id+'"'));
   }
 });
 test('published answers and prior-year comparisons are kept distinct',()=>{
   const okayama=page('okayama-b');
   assert.match(okayama,/2027年度 岡山中学校 B方式の特徴/);
-  assert.match(okayama,/2026年度.*水の体積.*2027年度.*影/);
+  assert.match(okayama,/24 → 26/);
+  assert.match(okayama,/33 → 30/);
+  assert.equal(okayama.match(/class="key-problem"/g).length,16);
+  assert.equal(okayama.match(/class="teacher-tip"/g).length,5);
   assert.match(page('nada'),/例年の出題傾向/);
   for(const html of [okayama,page('kaiyo-1')]){
     assert.equal(html.match(/class="answer-subject /g).length,4);
-    assert.equal(html.match(/\.pdf" target="_blank"/g).length,4);
+    assert.equal(html.match(/\.pdf" download/g).length,4);
+    assert.equal(html.match(/class="subject-jump"/g).length,4);
+    assert.ok(html.indexOf('id="on-screen"')>html.indexOf('id="study-social"'));
     assert.ok(html.includes('全4科目公開済み'));
     assert.ok(html.includes('class="fraction"'));
     assert.ok(html.includes('class="explanation"'));

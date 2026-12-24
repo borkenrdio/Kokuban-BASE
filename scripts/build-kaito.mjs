@@ -143,11 +143,11 @@ function buildSchool(e){
   const dest=root+'/2027/'+e.key;
   const address=url+'2027/'+e.key+'/';
   const title='2027年度 '+e.school+' 解答速報'+(e.round?' '+e.round:'')+'｜Kokuban BASE';
-  const desc='2027年度 '+e.school+'の入試解答を速報します。';
+  const desc=e.key==='okayama-b'?'2027年度岡山中学校B方式の解答PDFと入試分析。前年の問題数・難易度と比較し、算数・国語・理科・社会の全16大問で差がつきそうな設問と復習のポイントを解説します。':'2027年度 '+e.school+'の入試解答を速報します。';
   const {image,credit}=campus(e);
   const guidePath='scripts/kaito-analysis/'+e.key+'.html';
   const guide=fs.existsSync(guidePath)?read(guidePath).trim():'';
-  const schoolHead=head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=school4">\n</head>');
+  const schoolHead=head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=school5">\n</head>');
   const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,url:address,description:desc,
     inLanguage:'ja',dateModified:e.updated||updated,isPartOf:{'@type':'CollectionPage',url},
     about:{'@type':'School',name:e.school,alternateName:short}};
@@ -174,7 +174,7 @@ const results=publishedRounds.map(({school:e,key,session,available,target})=>{
   const announcement=session.announcement||e.announcement;
   const release=announcement?`<span>合格発表 <time datetime="${announcement}+09:00">${date(announcement.slice(0,10)).slice(5)} ${announcement.slice(11).replace(/^0/,'')}</time>${session.announcementNote||e.announcementNote||''}</span>`:'';
   const firstAnswer=available.find(a=>answers[key]?.[a.sub]);
-  const checkTarget=e.sessions&&firstAnswer?key+'-'+subjects[firstAnswer.sub]:'check';
+  const checkTarget=e.sessions&&firstAnswer?key+'-'+subjects[firstAnswer.sub]:'on-screen';
   const check=firstAnswer?`<a href="${schoolURL(e)}#${checkTarget}">画面で答え合わせ</a>`:'';
   const analysis=hasGuide(e)?`<a class="analysis" href="${schoolURL(e)}#study">入試分析・解説</a>`:'';
   return `<article class="answer-row" id="exam-${key}" aria-labelledby="name-${key}">

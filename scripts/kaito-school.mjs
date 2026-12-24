@@ -42,47 +42,48 @@ export function renderSchool({e,rounds,guide,date,answers,subjects,subjectOrder,
 <div class="release-line">${badge}<small>${stamp?'解答の最終更新 '+day(stamp)+' '+stamp.slice(11):'更新 '+day(e.updated||updated)}</small></div>
 <dl class="dates"><div><dt>試験日</dt><dd>${examDays}</dd></div>${announced?'<div><dt>合格発表</dt><dd>'+announced+'</dd></div>':''}</dl>
 </div>`;
-  function answerRow(round,sub){
-    const {key,session,available}=round;
+  const topics=[...guide.matchAll(/<section id="(study-[\w-]+)">\s*<h2>(国語|算数|理科|社会)<span>/g)];
+  const topicIds=new Map(topics.map(([,id,subject])=>[subject,id]));
+  const ordered=subjectOrder.filter(sub=>topicIds.has(sub));
+  if(guide)assert(ordered.length>=3,e.key);
+  const screen=[];
+  function answerRow({key,session,available},sub,stats=''){
     const pdf=available.find(a=>a.sub===sub);
     const id=(e.sessions?key+'-':'')+subjects[sub];
     const groups=pdf&&answers[key]?.[sub];
-    const caption=`<b>${sub}</b>`;
-    const action=groups?`<details id="${id}"><summary>${caption}<span class="reveal">解答を見る</span><span class="close-answer">閉じる</span></summary>${groups.map((g,j)=>solutionTable(sub,g,j)).join('')}</details>`:
-      `<div class="pending">${caption}${pdf?'PDFで確認':session.preparing?'解答作成中':'公開予定'}</div>`;
-    const download=pdf?`<a aria-label="${pdf.label} PDFを開く" href="/kaito-sokuho/${pdf.path}" target="_blank" rel="noopener">PDF ${down}</a>`:'';
-    return `<div class="answer-subject ${subjects[sub]}">${action}${download}</div>`;
+    if(groups){
+      const label=e.sessions?session.round+' '+sub:sub;
+      screen.push(`<div class="answer-subject ${subjects[sub]}"><details id="${id}"><summary><b>${label}</b><span class="reveal">解答を見る</span><span class="close-answer">閉じる</span></summary>${groups.map((g,j)=>solutionTable(sub,g,j)).join('')}</details></div>`);
+    }
+    const download=pdf?`<a class="pdf-download" href="/kaito-sokuho/${pdf.path}" download aria-label="${pdf.label} PDFをダウンロード">解答PDF ${down}</a>`:
+      `<button type="button" class="pdf-download" disabled aria-label="${session.round} ${sub}の解答PDFは${session.preparing?'作成中':'公開予定'}"><span>解答PDF ${down}</span><small>${session.preparing?'作成中':'公開予定'}</small></button>`;
+    const link=topicIds.has(sub)?`<a class="subject-jump" href="#${topicIds.get(sub)}">${sub}の分析</a>`:'';
+    return `<div class="file-row ${subjects[sub]}"><b>${sub}${stats?'<small>'+stats+'</small>':''}</b>${download}${link}</div>`;
   }
   function dateBlock(r){
     const {key,session,target}=r;
-    const stats=target.map(sub=>{
+    const rows=subjectOrder.filter(sub=>target.includes(sub)).map(sub=>{
       const pair=session.subjects[sub];
-      return `<div class="${subjects[sub]}"><dt>${sub}</dt><dd>${pair?pair[0]+'分　'+pair[1]+'点':historic[rounds.indexOf(r)]?.[sub]+'点（前年）'}</dd></div>`;
+      const stats=pair?pair[0]+'分・'+pair[1]+'点':historic[rounds.indexOf(r)]?.[sub]+'点（前年）';
+      return answerRow(r,sub,stats);
     }).join('');
-    return `<div class="round-block" id="${key}"${takatsuki?' data-round="'+session.round[0]+'"':''}><h3>${session.round}<time datetime="${session.date}">${day(session.date)}</time></h3><dl class="exam-subjects">${stats}</dl>
-${published?target.map(sub=>answerRow(r,sub)).join(''):''}</div>`;
+    return `<div class="round-block" id="${key}"${takatsuki?' data-round="'+session.round[0]+'"':''}><h3>${session.round}<time datetime="${session.date}">${day(session.date)}</time></h3>${rows}</div>`;
   }
-  const check=`<section id="check"><h2>${published?'科目別の解答':'入試日程・試験科目'}</h2>
+  const check=`<section id="check"><h2>${published?'解答ダウンロード・科目別分析':'試験科目・解答公開予定'}</h2>
 ${takatsuki?days('表示日程'):''}
 ${e.sessions?rounds.map(dateBlock).join(''):subjectOrder.filter(s=>rounds[0].target.includes(s)).map(s=>answerRow(rounds[0],s)).join('')}
 ${e.guide?'<p class="exam-note">'+e.guide+'</p>':''}
 ${published?'':'<p class="exam-note">'+timing+'</p>'}</section>`;
-  let analysis='',subjectLinks='';
-  if(guide){
-    const topics=[...guide.matchAll(/<section id="(study-[\w-]+)">\s*<h2>(国語|算数|理科|社会)<span>(.*?)<\/span>/g)];
-    assert(topics.length>=3,e.key);
-    const summary=topics.map(([,id,sub,text])=>`<a class="${subjects[sub]}" href="#${id}"><b>${sub}</b>${text}</a>`).join('');
-    subjectLinks=topics.map(([,id,sub])=>`<a class="${subjects[sub]}" href="#${id}">${sub}の解説</a>`).join('');
-    analysis=guide.replace(/(<h2 id="study-title">.*?<\/h2>)/,'$1<div class="topics">'+summary+'</div>')
-      .replace('の目次と解答へ戻る','のページ上部へ戻る');
-  }
+  const subjectLinks=ordered.map(sub=>`<a class="${subjects[sub]}" href="#${topicIds.get(sub)}">${sub}の分析</a>`).join('');
+  const analysis=guide.replace('の目次と解答へ戻る','のページ上部へ戻る');
+  const onScreen=screen.length?`<section id="on-screen"><h2>画面で答え合わせ</h2>${screen.join('')}</section>`:'';
   const campus=`<section id="exam-info"><h2>入試日程・合格発表</h2><div class="school-info">
 <div><h3>${e.school}　${mode}</h3><dl class="dates"><div><dt>試験日</dt><dd>${examDays}</dd></div>${announced?'<div><dt>合格発表</dt><dd>'+announced+'</dd></div>':''}</dl>
 <p class="exam-note">正式な合否は各校の発表でご確認ください。</p></div>${image}</div>
 ${credit?'<div class="credit" data-nosnippet>'+credit+'</div>':''}</section>`;
   const nav=[
     ['#check',published?'解答一覧':'公開予定'],
-    ['#study',published?'入試分析':'出題傾向'],
+    ['#study',published?'全体講評':'出題傾向'],
     ['/kaito-sokuho/','他の学校'],
     ['#exam-info','合格発表']
   ];
@@ -95,6 +96,7 @@ ${credit?'<div class="credit" data-nosnippet>'+credit+'</div>':''}</section>`;
 ${hero}
 ${check}
 ${analysis}
+${onScreen}
 ${campus}
 <a class="exam-home" href="/kaito-sokuho/">← 入試トップへ戻る</a>
 <nav class="mobile-jumps" aria-label="解答速報のショートカット">${links(true)}</nav>
