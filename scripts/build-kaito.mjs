@@ -18,7 +18,9 @@ const planned=exams.filter(e=>e.sessions);
 const schoolURL=e=>'/kaito-sokuho/2027/'+e.key+'/';
 const allRounds=[];
 const keys=new Set();
-const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+const nowJST=new Date(Date.now()+9*3600000).toISOString().slice(0,16);
+const today=nowJST.slice(0,10);
+const subjectOrder=['算数','国語','理科','社会'];
 let changed=false;
 for(const e of exams){
   assert(/^[a-z0-9-]+$/.test(e.key) && !keys.has(e.key),e.key);
@@ -29,8 +31,8 @@ for(const e of exams){
     const key=e.sessions?e.key+'-'+session.date.slice(5).replace('-',''):e.key;
     const available=[];
     const target=e.sessions?Object.keys(session.subjects):session.subjects;
-    for(const sub of target){
-      assert(subjects[sub],sub);
+    for(const sub of target)assert(subjectOrder.includes(sub),sub);
+    for(const sub of subjectOrder.filter(s=>target.includes(s))){
       const path='2027/'+key+'-'+subjects[sub]+'.pdf';
       if(e.sessions && !fs.existsSync(root+'/'+path))continue;
       const bytes=fs.readFileSync(root+'/'+path);
@@ -38,7 +40,20 @@ for(const e of exams){
       const label=e.school+' '+session.round+' '+sub+'解答例';
       const link='<a href="/kaito-sokuho/'+path+'" aria-label="'+label+' PDFを開く" target="_blank" rel="noopener"><svg width="14" height="14" aria-hidden="true"><use href="#doc"/></svg>'+sub+'解答</a>';
       available.push({sub,link,path,label,file:{'@type':'ListItem',name:label,url:url+path}});
-      if(e.sessions)published.push([path,createHash('sha256').update(bytes).digest('hex'),answers[key]?.[sub]]);
+      const hash=createHash('sha256').update(bytes).digest('hex');
+      session.pdfUpdates??={};
+      if(session.pdfUpdates[sub]?.hash!==hash){
+        session.pdfUpdates[sub]={at:nowJST,hash};
+        e.updated=updated=today;
+        changed=true;
+      }
+      if(e.sessions)published.push([path,hash,answers[key]?.[sub]]);
+    }
+    for(const sub of Object.keys(session.pdfUpdates||{})){
+      if(!available.some(item=>item.sub===sub)){
+        delete session.pdfUpdates[sub];
+        changed=true;
+      }
     }
     allRounds.push({school:e,key,session,available,target});
   }
@@ -50,7 +65,9 @@ for(const e of exams){
     changed=true;
   }
 }
-const publishedRounds=allRounds.filter(r=>r.available.length).sort((a,b)=>b.session.date.localeCompare(a.session.date));
+const latestPDF=round=>Object.values(round.session.pdfUpdates).map(item=>item.at).sort().at(-1);
+const publishedRounds=allRounds.filter(r=>r.available.length).sort((a,b)=>
+  latestPDF(b).localeCompare(latestPDF(a))||b.session.date.localeCompare(a.session.date));
 const waiting=planned.filter(e=>!publishedRounds.some(r=>r.school===e));
 const regions = new Map();
 let region;
@@ -82,8 +99,6 @@ const schedule=[...regions].map(([pref,rows])=>{
   return '<details><summary>'+pref+'<small>'+rows.length+'校</small></summary><ul>'+
     rows.map(row=>plannedRow(row,pref)).join('\n')+'</ul></details>';
 }).join('\n');
-const featured=waiting.length?'<div class="upcoming"><h3>学校別の解答速報・入試日程</h3><div>'+
-  waiting.map(e=>'<a href="'+schoolURL(e)+'">'+e.school+'</a>').join('\n')+'</div></div>':'';
 const updatedLabel=iso=>date(iso).split('年')[1].split('（')[0];
 // Share the homepage navigation. Relative links must work at both exam URL depths.
 const homepage=read('index.html');
@@ -95,8 +110,12 @@ function siteSection(tag){
     return 'href="'+(target.origin==='https://kokuban-base.com'?target.pathname+target.search+target.hash:href)+'"';
   });
 }
+const examMenu=`<nav class="global-nav" aria-label="入試速報メニュー">
+<a href="@@home@@">解答速報</a><a href="@@base@@#dates">入試日程</a><a href="@@base@@#schedule">掲載予定校</a><a href="@@analysisLink@@">入試分析</a><a href="#teachers">教育関係者の方へ</a>
+</nav>`;
+const header=siteSection('header').replace(/<nav class="global-nav"[\s\S]*?<\/nav>/,examMenu);
 const template=read('scripts/kaito-template.html')
-  .replace('@@siteHeader@@',siteSection('header'))
+  .replace('@@siteHeader@@',header)
   .replace('@@siteFooter@@',siteSection('footer'));
 const [head,tail]=template.split(/<!-- SCHOOL-BODY -->[\s\S]*?<!-- END-SCHOOL-BODY -->/);
 assert(tail);
@@ -189,58 +208,88 @@ ${e.sessions?timetable(e,rounds):`<section class="keys">
 <h2>科目別解答（PDF）</h2>
 <div class="pdfs">${links}</div>
 </section>`}
-${panels?'<section class="check"><h2>画面で答え合わせ</h2>'+panels+'</section>':''}${guide?'\n'+article.trim():''}
+${panels?'<section class="check" id="check"><h2>画面で答え合わせ</h2>'+panels+'</section>':''}${guide?'\n'+article.trim():''}
 <a class="exam-home" href="/kaito-sokuho/">← 入試トップへ戻る</a>
 ${credit?'<div class="credit" data-nosnippet>'+credit+'</div>':''}
 `;
-  const tokens={home:'/kaito-sokuho/',homeLabel:'← 入試トップへ戻る',plan:'/kaito-sokuho/#schedule',title,desc,url:address,schema:JSON.stringify(schema),listStyles:'',sidebarPromo:''};
+  const tokens={home:'/kaito-sokuho/',base:'/kaito-sokuho/',analysisLink:guide?'#study':'/kaito-sokuho/#analysis',title,desc,url:address,schema:JSON.stringify(schema),listStyles:''};
   fs.mkdirSync(dest,{recursive:true});
   fs.writeFileSync(dest+'/index.html',(schoolHead+content+tail).replace(/@@(\w+)@@/g,(_,k)=>tokens[k]));
 }
 
 for(const e of exams)buildSchool(e);
 const pdfs=publishedRounds.flatMap(r=>r.available.map(a=>a.file)).map((file,i)=>({...file,position:i+1}));
-const promo=`<a class="board-promo" href="/denshikokuban/" data-nosnippet>
-<span class="brand">Kokuban BASE</span>
-<strong>教育機関の電子黒板なら</strong>
-<span>詳しく見る 〉</span>
-</a>`;
-
-function examInfo(e,session){
-  const announcement=session.announcement;
-  const release=announcement?date(announcement.slice(0,10)).slice(5)+' '+announcement.slice(11).replace(/^0/,''):'';
-  const expires=new Date(Date.parse((e.updated||session.date)+'T00:00:00+09:00')+7*86400000);
-  const badge=e.updated===updated?`<span class="fresh" data-new-until="${expires.toISOString()}" hidden>NEW</span>`:'';
-  return `<span class="round">${session.round}</span>${badge}
-<span class="dates"><span>試験日</span><time datetime="${session.date}">${date(session.date).slice(5)}</time>
-${release?`<span>合格発表</span><time datetime="${announcement}+09:00">${release}</time>`:''}</span>`;
-}
-const subjectOrder=['算数','国語','理科','社会'];
-const cards=publishedRounds.map(({school:e,key,session,available},index)=>{
-  const sorted=[...available].sort((a,b)=>subjectOrder.indexOf(a.sub)-subjectOrder.indexOf(b.sub));
-  const links=sorted.map(({path,label,sub})=>
-    `<a class="${subjects[sub]}" href="/kaito-sokuho/${path}" target="_blank" rel="noopener" aria-label="${label} PDFを開く">${sub}の解答</a>`).join('\n');
+const toDay=iso=>date(iso.slice(0,10)).slice(5).split('（')[0];
+const updatedTime=iso=>toDay(iso)+' '+iso.slice(11,16);
+const hasGuide=e=>fs.existsSync('scripts/kaito-analysis/'+e.key+'.html');
+const results=publishedRounds.map(({school:e,key,session,available,target})=>{
   const href=schoolURL(e)+(e.sessions?'#'+key:'');
-  const mark=e.emblem?`<span class="emblem ${e.emblem}" aria-hidden="true"></span>`:`<span class="region">${e.region}</span>`;
-  const analysis=fs.existsSync('scripts/kaito-analysis/'+e.key+'.html')?
-    `<a class="analysis" href="${schoolURL(e)}#study" aria-label="${e.school}の入試分析を見る">
-<span><strong>入試分析</strong>教科別の解説・得点計算</span><b>分析を見る</b></a>`:'';
-  return `<article class="answer-row">
-<div class="crest">${mark}</div>
-<div class="exam-info"><h3><a class="key-link" href="${href}" aria-label="${e.school}の解答速報">${e.school}</a></h3>${examInfo(e,session)}</div>
-${analysis}
-<div class="pdfs">${links}</div>
-</article>${index===0?promo:''}`;
-}).join('\n');
+  const links=available.map(({path,label,sub})=>
+    `<a class="${subjects[sub]}" href="/kaito-sokuho/${path}" target="_blank" rel="noopener" aria-label="${label} PDFを開く">${sub}</a>`).join('\n');
+  const mark=e.emblem?`<span class="emblem ${e.emblem}" aria-hidden="true"></span>`:'';
+  const ready=available.length===target.length;
+  const state=ready?'全'+target.length+'科目公開済み':available.length+' / '+target.length+'科目公開';
+  const announcement=session.announcement;
+  const release=announcement?`<span>合格発表 <time datetime="${announcement}+09:00">${date(announcement.slice(0,10)).slice(5)} ${announcement.slice(11).replace(/^0/,'')}</time></span>`:'';
+  const firstAnswer=available.find(a=>answers[key]?.[a.sub]);
+  const checkTarget=e.sessions&&firstAnswer?key+'-'+subjects[firstAnswer.sub]:'check';
+  const check=firstAnswer?`<a href="${schoolURL(e)}#${checkTarget}">画面で答え合わせ</a>`:'';
+  const analysis=hasGuide(e)?`<a class="analysis" href="${schoolURL(e)}#study">入試分析・解説</a>
+    <a href="${schoolURL(e)}#study-score">自己採点・得点計算</a>`:'';
+  return `<article class="answer-row" id="exam-${key}" aria-labelledby="name-${key}">
+  <div class="exam-info">
+    ${mark}
+    <div class="school-name">
+      <h3 id="name-${key}"><a class="key-link" href="${href}">${e.school}</a></h3>
+      <span class="round">${session.round}</span>
+    </div>
+    <span class="publication${ready?'':' partial'}">${state}</span>
+  </div>
+  <div class="exam-date"><span>試験日 <time datetime="${session.date}">${date(session.date).slice(5)}</time></span>${release}</div>
+  <div class="answer-files"><h4>解答PDF</h4><div class="pdfs">${links}</div></div>
+  <div class="exam-links">${check}${analysis}</div>
+</article>`;
+});
+const cards=results.join('\n');
+const guides=exams.filter(hasGuide).map(e=>
+  `<div><a href="${schoolURL(e)}#study">${e.school}</a><a href="${schoolURL(e)}#study-score" aria-label="${e.school}の得点計算">得点計算</a></div>`).join('\n');
+
+const byDay=new Map();
+for(const {school,session,available,key} of allRounds){
+  if(!byDay.has(session.date))byDay.set(session.date,[]);
+  const state=available.length?'':session.preparing?'解答作成中':'公開予定';
+  byDay.get(session.date).push(`<a href="${schoolURL(school)}${school.sessions?'#'+key:''}">${school.short||school.school} ${session.round}${state?`<small>${state}</small>`:''}</a>`);
+}
+const calendar=[...byDay].sort(([a],[b])=>a.localeCompare(b)).map(([day,items])=>
+  `<div><time datetime="${day}">${date(day).slice(5)}</time>${items.join('')}</div>`).join('\n');
+
+// Group files registered together so one batch produces one line per school.
+const updates=[];
+for(const {school,session,key,available} of publishedRounds){
+  const batches=new Map();
+  for(const {sub} of available){
+    const at=session.pdfUpdates[sub].at;
+    if(!batches.has(at))batches.set(at,[]);
+    batches.get(at).push(sub);
+  }
+  for(const [at,items] of batches){
+    const entry=`<li><time datetime="${at}+09:00">${updatedTime(at)}</time><a href="#exam-${key}">${school.school} ${session.round}<span>${items.join('・')}の解答を掲載</span></a></li>`;
+    updates.push({at,entry});
+  }
+}
+updates.sort((a,b)=>b.at.localeCompare(a.at));
+const lastUpdate=updates.length?`<time datetime="${updates[0].at}+09:00">${updatedTime(updates[0].at)} 更新</time>`:'';
+const history=updates.length?`<details class="history" open>
+<summary>解答の更新履歴</summary>
+<ol>${updates.slice(0,5).map(row=>row.entry).join('')}</ol>
+</details>`:'';
 const title='2027年度 中学入試 解答速報｜関西の入試日程・学校別解答PDF｜Kokuban BASE';
 const desc='2027年度の中学入試の解答を学校別・科目別に速報します。';
 const schema={'@context':'https://schema.org','@type':'CollectionPage',inLanguage:'ja',name:title,description:desc,url,dateModified:updated,mainEntity:{'@type':'ItemList',itemListElement:pdfs}};
 let html=template;
-const tokens={home:'#top',homeLabel:'解答速報',timing,plan:'#schedule',title,desc,url,schema:JSON.stringify(schema),cards,schedule,featured};
-tokens.listStyles='\n<link rel="stylesheet" href="/kaito-sokuho/bulletin.css?v=2">';
-tokens.sidebarPromo=promo;
-tokens.isoDate=updated;
-tokens.fullDate=date(updated).split('（')[0];
+const tokens={home:'#top',base:'',analysisLink:'#analysis',title,desc,url,schema:JSON.stringify(schema),
+  cards,schedule,guides,calendar,history,lastUpdate,
+  listStyles:'\n<link rel="stylesheet" href="/kaito-sokuho/bulletin.css?v=exam-news1">'};
 html=html.replace(/@@(\w+)@@/g,(_,key)=>{assert(key in tokens);return tokens[key]});
 fs.writeFileSync(root+'/index.html',html);
 if(changed)fs.writeFileSync('scripts/kaito-exams.json',JSON.stringify({updated,exams},null,2).replace(/\[\s+(\d+),\s+(\d+)\s+\]/g,'[$1, $2]')+'\n');

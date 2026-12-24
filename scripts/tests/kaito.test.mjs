@@ -48,6 +48,11 @@ test('one canonical page per school, with independent exam days and subjects', t
   write(root+'nada-0116-sansu.pdf','%PDF-test-only');
   run();
   assert.ok(index().includes('nada-0116-sansu.pdf'));
+  assert.match(index(),/1 \/ 3科目公開/);
+  assert.match(index(),/href="#exam-nada-0116">灘中学校 1日目<span>算数の解答を掲載/);
+  assert.match(index(),/nada\/#study-score/);
+  const firstUpdate=JSON.parse(read('scripts/kaito-exams.json')).exams.find(e=>e.key==='nada').sessions[0].pdfUpdates.算数;
+  assert.match(firstUpdate.at,/^\d{4}-\d\d-\d\dT\d\d:\d\d$/);
   assert.ok(page('nada').includes('解答公開中'));
   assert.doesNotMatch(page('nada'),/nada-0117-sansu.pdf|画面で答え合わせ/);
   assert.equal(page('nada').match(/<span>未掲載<\/span>/g).length,4);
@@ -59,6 +64,7 @@ test('one canonical page per school, with independent exam days and subjects', t
   assert.equal(html.match(/<span>未掲載<\/span>/g).length,3);
   assert.ok(index().includes('nada-0116-sansu.pdf') && index().includes('nada-0117-sansu.pdf'));
   assert.ok(!page('koyo').includes('テスト'));
+  assert.deepEqual(JSON.parse(read('scripts/kaito-exams.json')).exams.find(e=>e.key==='nada').sessions[0].pdfUpdates.算数,firstUpdate);
   run();
   assert.equal(html,page('nada'));
   const guide=()=>page('rakusei');

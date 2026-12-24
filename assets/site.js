@@ -35,6 +35,7 @@
     var currentPath = normalizePath(window.location.pathname || '/');
 
     document.querySelectorAll('.global-nav').forEach(function (nav) {
+      if (document.getElementById('kaito-sokuho')) return;
       nav.querySelectorAll('a[href]').forEach(function (link) {
         var url;
         try {
