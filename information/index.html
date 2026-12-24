@@ -188,6 +188,7 @@
       }
 
       function isNewsItem(item) {
+        if (item.isAnnouncement === true) return true;
         const url = String(item.url || '');
         return url.indexOf('/columns/') === -1 && !item.slug && item.source !== 'columns';
       }

@@ -95,6 +95,7 @@ ${credit?'<div class="credit" data-nosnippet>'+credit+'</div>':''}</section>`;
   const content=`
 ${hero}
 ${check}
+@@boardBanner@@
 ${analysis}
 ${onScreen}
 ${campus}

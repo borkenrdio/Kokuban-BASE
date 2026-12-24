@@ -7,6 +7,11 @@ const read = path => fs.readFileSync(path,'utf8').replace(/^\uFEFF/,'');
 let {updated,exams} = JSON.parse(read('scripts/kaito-exams.json'));
 const root = 'kaito-sokuho';
 const url = 'https://kokuban-base.com/'+root+'/';
+const boardBanner=`<a class="exam-board" href="/" data-nosnippet>
+  <span>電子黒板なら<strong>Kokuban BASE</strong></span>
+  <img src="/assets/hero-board.png" alt="" width="820" height="660" decoding="async">
+  <svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>`;
 function shareCard(exam){
   // New school pages can use the exam-wide card until their PNG is ready.
   const specific=exam && fs.existsSync(root+'/ogp/'+exam.key+'.png');
@@ -163,7 +168,7 @@ function buildSchool(e){
   if(files.length)schema.mainEntity={'@type':'ItemList',itemListElement:files.map((item,i)=>({...item,position:i+1}))};
   const {content,side}=renderSchool({e,rounds,guide,date,answers,subjects,subjectOrder,timing,image,credit,updated});
   const schoolTail=tail.replace('<aside id="teachers"',side+'<aside id="teachers"').replace('</aside>','</aside></div>');
-  const tokens={...shareCard(e),home:'/kaito-sokuho/',base:'/kaito-sokuho/',analysisLink:guide?'#study':'/kaito-sokuho/#analysis',title,desc,url:address,schema:JSON.stringify(schema),listStyles:''};
+  const tokens={...shareCard(e),boardBanner,home:'/kaito-sokuho/',base:'/kaito-sokuho/',analysisLink:guide?'#study':'/kaito-sokuho/#analysis',title,desc,url:address,schema:JSON.stringify(schema),listStyles:''};
   fs.mkdirSync(dest,{recursive:true});
   fs.writeFileSync(dest+'/index.html',(schoolHead+content+schoolTail).replace(/@@(\w+)@@/g,(_,k)=>tokens[k]));
 }
@@ -238,7 +243,7 @@ const desc='2027年度の中学入試の解答を学校別・科目別に速報�
 const schema={'@context':'https://schema.org','@type':'CollectionPage',inLanguage:'ja',name:title,description:desc,url,dateModified:updated,mainEntity:{'@type':'ItemList',itemListElement:pdfs}};
 let html=template;
 const tokens={...shareCard(),home:'#top',base:'',analysisLink:'#analysis',title,desc,url,schema:JSON.stringify(schema),
-  cards,schedule,guides,calendar,history,lastUpdate,
+  cards,schedule,guides,calendar,history,lastUpdate,boardBanner,
   listStyles:'\n<link rel="stylesheet" href="/kaito-sokuho/bulletin.css?v=school4">'};
 html=html.replace(/@@(\w+)@@/g,(_,key)=>{assert(key in tokens);return tokens[key]});
 fs.writeFileSync(root+'/index.html',html);

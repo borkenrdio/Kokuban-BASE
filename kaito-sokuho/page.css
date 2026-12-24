@@ -75,6 +75,21 @@ li time{white-space:nowrap;color:var(--muted)}
 .teacher-links{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:12px}
 .teacher-links a{font-weight:700;padding-block:6px}
 #offer{font-size:13px;margin-top:8px}
+.exam-board{
+  container-type:inline-size;display:flex;align-items:center;justify-content:space-between;
+  margin-top:24px;padding-inline:7% 4%;border:1px solid #ccdef7;border-radius:12px;
+  background:radial-gradient(ellipse 48% 190% at 84% 135%,#c9e3ff 55%,transparent 55.4%),
+    linear-gradient(110deg,#f6faff,#dfedff);
+}
+.exam-board,.exam-board:hover{color:#103f99;text-decoration:none}
+.exam-board:is(:hover,:focus-visible){border-color:#508bd8}
+.exam-board span{white-space:nowrap;color:#132e55;font-size:clamp(15px,4.8cqw,22px);font-weight:700;line-height:1.5;letter-spacing:.05em}
+.exam-board strong{display:block;color:#103f99;font:bold clamp(18px,6.7cqw,38px)/1.25 Arial,sans-serif;letter-spacing:-.035em}
+.exam-board img{width:36%;height:clamp(96px,31cqw,148px);object-fit:contain;filter:drop-shadow(0 5px 4px #15396624)}
+.exam-board svg{box-sizing:content-box;padding:1.4%;width:clamp(15px,4.8cqw,22px);height:auto;border-radius:50%;background:#1049a8;color:white}
+.exam-board:is(:hover,:focus-visible) svg{background:#052d7d}
+.searching .exam-board{display:none}
+@media print{.exam-board{display:none}}
 .exam-operator{width:min(94%,1120px);margin:0 auto;padding:20px 0;font-size:14px;color:#455775}
 .exam-operator a{text-decoration:underline;text-underline-offset:3px}
 .keys .pdfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
