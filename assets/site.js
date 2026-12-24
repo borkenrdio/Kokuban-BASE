@@ -101,7 +101,7 @@
      × で閉じたら7日間は再表示しない。お問い合わせ・コラム系・診断ページでは出さない。 */
   function setupCheckPromo() {
     var path = window.location.pathname || '/';
-    if (/^\/(contact|check|article|columns)(\/|$)/.test(path)) return;
+    if (/^\/(contact|check|article|columns|kaito-sokuho)(\/|$)/.test(path)) return;
     if (document.querySelector('.kb-checkfloat')) return;
 
     var DISMISS_KEY = 'kbCheckPromoDismissedAtV2';

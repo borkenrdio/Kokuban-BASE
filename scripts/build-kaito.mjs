@@ -85,7 +85,19 @@ const schedule=[...regions].map(([pref,rows])=>{
 const featured=waiting.length?'<div class="upcoming"><h3>学校別の解答速報・入試日程</h3><div>'+
   waiting.map(e=>'<a href="'+schoolURL(e)+'">'+e.school+'</a>').join('\n')+'</div></div>':'';
 const updatedLabel=iso=>date(iso).split('年')[1].split('（')[0];
-const template=read('scripts/kaito-template.html');
+// Share the homepage navigation. Relative links must work at both exam URL depths.
+const homepage=read('index.html');
+function siteSection(tag){
+  const section=homepage.match(new RegExp('<'+tag+' class="site-'+tag+'"[\\s\\S]*?</'+tag+'>'));
+  assert(section,'Missing site '+tag+' in index.html');
+  return section[0].replace(/href="([^"]+)"/g,(_,href)=>{
+    const target=new URL(href,'https://kokuban-base.com/');
+    return 'href="'+(target.origin==='https://kokuban-base.com'?target.pathname+target.search+target.hash:href)+'"';
+  });
+}
+const template=read('scripts/kaito-template.html')
+  .replace('@@siteHeader@@',siteSection('header'))
+  .replace('@@siteFooter@@',siteSection('footer'));
 const [head,tail]=template.split(/<!-- SCHOOL-BODY -->[\s\S]*?<!-- END-SCHOOL-BODY -->/);
 assert(tail);
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -165,7 +177,7 @@ function buildSchool(e){
   const meta=e.sessions?'<b class="state">'+(files.length?'解答公開中':'解答未掲載')+'</b>':
     '<time datetime="'+e.date+'">'+date(e.date)+'実施</time>';
   const content=`
-<div class="hero school">
+<div class="school">
 <div class="identity">
 <p class="location">2027年度　${e.region}${e.round?'　'+e.round:''}</p>
 <h1>${e.school} <span>解答速報</span></h1>
@@ -181,7 +193,7 @@ ${panels?'<section class="check"><h2>画面で答え合わせ</h2>'+panels+'</se
 <a class="exam-home" href="/kaito-sokuho/">← 入試トップへ戻る</a>
 ${credit?'<div class="credit" data-nosnippet>'+credit+'</div>':''}
 `;
-  const tokens={home:'/kaito-sokuho/',homeLabel:'← 入試トップへ戻る',plan:'/kaito-sokuho/#schedule',title,desc,url:address,schema:JSON.stringify(schema),listStyles:'',scriptVersion:'campus1',sidebarPromo:''};
+  const tokens={home:'/kaito-sokuho/',homeLabel:'← 入試トップへ戻る',plan:'/kaito-sokuho/#schedule',title,desc,url:address,schema:JSON.stringify(schema),listStyles:'',sidebarPromo:''};
   fs.mkdirSync(dest,{recursive:true});
   fs.writeFileSync(dest+'/index.html',(schoolHead+content+tail).replace(/@@(\w+)@@/g,(_,k)=>tokens[k]));
 }
@@ -226,7 +238,6 @@ const schema={'@context':'https://schema.org','@type':'CollectionPage',inLanguag
 let html=template;
 const tokens={home:'#top',homeLabel:'解答速報',timing,plan:'#schedule',title,desc,url,schema:JSON.stringify(schema),cards,schedule,featured};
 tokens.listStyles='\n<link rel="stylesheet" href="/kaito-sokuho/bulletin.css?v=2">';
-tokens.scriptVersion='bulletin1';
 tokens.sidebarPromo=promo;
 tokens.isoDate=updated;
 tokens.fullDate=date(updated).split('（')[0];

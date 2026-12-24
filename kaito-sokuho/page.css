@@ -1,23 +1,23 @@
 *{box-sizing:border-box}
-:root{
+html{scroll-padding-top:135px}
+@media(max-width:760px){html{scroll-padding-top:68px}}
+main{
   --ink:#101728;--link:#004ec5;--line:#d6dde4;--muted:#465368;
   --sans:"Yu Gothic Medium","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
 }
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);background:white;font:15px/1.65 "Noto Serif JP","Yu Mincho",YuMincho,"Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+body{min-height:100vh;display:flex;flex-direction:column}
+main{color:var(--ink);font:15px/1.65 "Noto Serif JP","Yu Mincho",YuMincho,"Hiragino Mincho ProN","Noto Serif CJK JP",serif;word-break:normal;line-break:auto}
 [hidden]{display:none!important}
 h1,h2,h3,p,ul,dl,dd{margin:0}
-a{color:var(--link);text-underline-offset:.26em;text-decoration-thickness:1px}
-a:hover,summary:hover{color:#003b9d;text-decoration:underline}
+:where(main) a{color:var(--link);text-underline-offset:.26em;text-decoration:underline;text-decoration-thickness:1px}
+:where(main) a:hover,summary:hover{color:#003b9d;text-decoration:underline}
 :focus-visible{outline:2px solid #c3651c;outline-offset:3px}
 .wrap{width:min(93%,1160px);margin-inline:auto}
-header{border-bottom:1px solid var(--line)}
-nav,footer .wrap,.meta,.search,.pdfs,summary,li{display:flex;align-items:center}
-nav{gap:clamp(18px,3vw,44px);height:54px;font-size:13px;font-weight:650}
-nav a,footer a,.key-link,.more a{text-decoration:none;color:inherit}
-.brand{font:bold 28px/1.1 "Times New Roman",serif;letter-spacing:-.01em}
-nav .brand{margin-right:auto}
-nav a:not(.brand){padding:11px 3px 9px;border-bottom:2px solid transparent}
-nav a.current,nav a:not(.brand):hover{border-color:#006aff;text-decoration:none}
+.meta,.search,.pdfs,summary,li{display:flex;align-items:center}
+.key-link,.more a{text-decoration:none;color:inherit}
+.exam-nav{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 1.5em;padding:12px 8px;border-top:1px solid var(--line);font-size:13px;color:var(--blue)}
+.exam-nav a:hover{text-decoration:underline}
+.board-promo .brand{display:block;color:inherit;font:bold 28px/1.1 "Times New Roman",serif;letter-spacing:-.01em}
 main{display:grid;grid-template-columns:minmax(0,2.11fr) minmax(0,1fr);gap:2.85%;align-items:start;padding:41px 0 27px}
 h1{font-size:clamp(27px,3.13vw,37px);line-height:1.22;letter-spacing:.01em;font-weight:750;text-wrap:balance}
 .meta{justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-top:5px}
@@ -49,8 +49,8 @@ tbody td:last-child{padding-right:3px}
 .note{margin-top:9px;font-size:12px;color:var(--muted)}
 .note a{white-space:nowrap}
 .pref{display:grid;grid-template-columns:repeat(3,1fr);align-items:start}
-details{min-width:0}
-summary{cursor:pointer;list-style:none;font-weight:650;gap:18px;padding:9px 6px}
+details{min-width:0;border:0;border-radius:0;background:transparent}
+summary{cursor:pointer;list-style:none;font-weight:650;gap:18px;padding:9px 6px;color:inherit;font-size:inherit}
 summary::-webkit-details-marker{display:none}
 .pref summary{position:relative}
 .pref details:nth-child(n+4){border-top:1px solid var(--line)}
@@ -75,11 +75,6 @@ li time{white-space:nowrap;color:var(--muted)}
 .more{margin-top:13px;border-top:1px solid #afbbc7}
 .more a{display:block;border-bottom:1px solid #c8d1dc;font-weight:600;padding:6px 0}
 .more a:after{margin:0 0 2px 9px}
-footer{margin-top:auto;border-top:1px solid #c8cfd8}
-footer .wrap{font-size:10px;padding:16px 0;gap:14px;flex-wrap:wrap}
-footer .brand{font-size:16px}
-footer span{flex:1}
-footer span,footer a:not(:first-child,:nth-child(3)){padding-left:14px;border-left:1px solid #c4cbd3}
 .keys .pdfs{justify-content:space-around}
 .keys .pdfs a{font-size:16px;padding:10px 0}
 .keys .pdfs svg{width:17px;height:17px}
@@ -116,13 +111,8 @@ footer span,footer a:not(:first-child,:nth-child(3)){padding-left:14px;border-le
   #teachers img{float:left;width:45%;margin:4px 22px 10px 0}
   #teachers h2 br{display:none}
   .contact,#offer,.more{margin-left:calc(45% + 22px)}
-  footer span{display:none}
-  footer .brand{margin-right:auto}
 }
 @media(max-width:680px){
-  nav{gap:0;justify-content:space-between;font-size:12px;flex-wrap:wrap;height:auto}
-  nav .brand{font-size:21px}
-  nav a:not(.brand){padding:10px 6px}
   .meta{font-size:13px}
   .meta small{font-size:12px}
   #answers,section{margin-top:27px}
@@ -147,12 +137,8 @@ footer span,footer a:not(:first-child,:nth-child(3)){padding-left:14px;border-le
   .pref details:not([open]):nth-child(even) summary{padding-left:15px;border-left:1px solid var(--line)}
   summary,summary small{gap:12px}
   ul{grid-template-columns:1fr}
-  footer .wrap{gap:10px;justify-content:center}
-  footer .brand{width:100%;text-align:center}
-  footer a:not(:first-child,:nth-child(3)){padding-left:9px}
 }
 @media(max-width:540px){
-  nav .brand{width:100%;text-align:center;padding:11px 0 0}
   h1{font-size:6.1vw}
   .meta{display:block}
   .meta small{display:block;margin-top:3px}
@@ -164,9 +150,6 @@ footer span,footer a:not(:first-child,:nth-child(3)){padding-left:14px;border-le
 }
 @media(max-width:360px){
   .pdfs a,.keys .pdfs a{gap:1px}
-  nav a:not(.brand){padding-inline:2px}
-  footer .wrap{gap:6px}
-  footer a:not(:first-child,:nth-child(3)){padding-left:5px}
 }
 .upcoming{margin-top:21px;border-top:1px solid var(--line);padding-top:13px}
 .upcoming h3{font-size:15px;margin-bottom:7px}
@@ -205,12 +188,8 @@ footer span,footer a:not(:first-child,:nth-child(3)){padding-left:14px;border-le
   .site-banner{justify-content:center;gap:23px}
   #teachers .site-banner img{width:72px}
 }
-@media(max-width:620px){
-  nav{gap:0;font-size:12px}
-  nav a:not(.brand){padding-inline:2px}
-}
 @media(max-width:365px){
-  nav{font-size:11px}
+  .exam-nav{font-size:12px;column-gap:10px}
   .site-banner strong{font-size:19px}
   .site-banner{gap:8px;padding-inline:8px}
 }

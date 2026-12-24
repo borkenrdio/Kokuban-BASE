@@ -12,6 +12,7 @@ test('one canonical page per school, with independent exam days and subjects', t
   const write=(p,s)=>fs.writeFileSync(path.join(dir,p),s);
   const run=()=>execFileSync(process.execPath,['scripts/build-kaito.mjs'],{cwd:dir});
   fs.mkdirSync(path.join(dir,'scripts'));
+  fs.copyFileSync('index.html',path.join(dir,'index.html'));
   fs.cpSync('scripts/kaito-analysis',path.join(dir,'scripts/kaito-analysis'),{recursive:true});
   for(const name of ['build-kaito.mjs','kaito-template.html','kaito-schedule.txt','kaito-exams.json','kaito-photos.json']){
     fs.copyFileSync('scripts/'+name,path.join(dir,'scripts',name));
@@ -27,6 +28,12 @@ test('one canonical page per school, with independent exam days and subjects', t
   run();
   const index=()=>read('kaito-sokuho/index.html');
   const page=key=>read(root+key+'/index.html');
+  for(const html of [index(),page('nada')]){
+    assert.match(html,/<header class="site-header">/);
+    assert.match(html,/class="brand" href="\/"/);
+    assert.match(html,/class="btn btn-primary" href="\/contact\/"/);
+    assert.match(html,/<footer class="site-footer">/);
+  }
   for(const e of data.exams){
     assert.ok(index().includes('href="/'+root+e.key+'/"'));
     const html=page(e.key);

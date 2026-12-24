@@ -13,25 +13,25 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kokuban-base.com/assets/ogp-juku.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/kaito-sokuho/page.css?v=campus1">@@listStyles@@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20260923-seo1">
+<link rel="stylesheet" href="/kaito-sokuho/page.css?v=site-header1">@@listStyles@@
 <script type="application/ld+json">@@schema@@</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GSSKLZ6EDH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-GSSKLZ6EDH');</script>
 <script src="/assets/analytics.js?v=20261111" defer></script>
-<script src="/kaito-sokuho/page.js?v=@@scriptVersion@@" defer></script>
+<script src="/assets/site.js?v=exam-header1" defer></script>
+<script src="/kaito-sokuho/page.js?v=site-header1" defer></script>
 </head>
-<body>
+<body id="top">
 <svg style="display:none" aria-hidden="true"><symbol id="doc" viewBox="0 0 20 20"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M4 1.5h8L17 7v11.5H4zM12 1.5V7h5M6 15C12 12 12 7 10 7S11 15 15 13C15 11 8 11 6 15"/></g></symbol></svg>
-<header id="top"><nav class="wrap" aria-label="解答速報メニュー" data-nosnippet>
-<a class="brand" href="@@home@@" aria-label="Kokuban BASE 入試トップ">Kokuban BASE</a>
-<a class="current" href="@@home@@">@@homeLabel@@</a>
-<a href="@@plan@@">掲載予定校</a>
-<a href="#teachers">学習塾向けサービス</a>
-</nav></header>
+@@siteHeader@@
 <main id="kaito-sokuho" class="wrap">
 <div class="content">
 <!-- SCHOOL-BODY -->
-<div class="hero bulletin">
+<div class="bulletin">
 <div class="bulletin-inner">
 <h1><span>2027年度</span> 中学入試 解答速報</h1>
 <div class="meta"><p>@@timing@@</p></div>
@@ -84,9 +84,10 @@
 </aside>
 </div>
 </main>
-<footer><div class="wrap" data-nosnippet>
-<a class="brand" href="@@home@@" aria-label="Kokuban BASE 入試トップ">Kokuban BASE</a>
-<span>中学入試の情報を、塾・教育関係者の現場に届けるメディア</span>
-<a href="/company/">運営者情報</a><a href="/terms/">利用規約</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a>
-</div></footer>
+<nav class="exam-nav" aria-label="解答速報メニュー" data-nosnippet>
+<a href="@@home@@">@@homeLabel@@</a>
+<a href="@@plan@@">掲載予定校</a>
+<a href="#teachers">学習塾向けサービス</a>
+</nav>
+@@siteFooter@@
 </body></html>
