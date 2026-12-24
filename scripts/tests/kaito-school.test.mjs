@@ -7,6 +7,22 @@ const {exams} = JSON.parse(read('scripts/kaito-exams.json'));
 const page = key => read('kaito-sokuho/2027/' + key + '/index.html');
 const index = read('kaito-sokuho/index.html');
 
+test('the bulletin and each school share the corresponding 1200 × 630 PNG',()=>{
+  for(const {key,school} of [{key:'index',school:'中学入試'},...exams]){
+    const html=key==='index'?index:page(key);
+    const file='kaito-sokuho/ogp/'+key+'.png';
+    const url='https://kokuban-base.com/'+file;
+    assert.deepEqual([...html.matchAll(/property="og:image" content="([^"]+)"/g)].map(m=>m[1]),[url]);
+    assert.ok(html.includes('name="twitter:image" content="'+url+'"'));
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+    assert.ok(html.includes('property="og:image:alt" content="2027年度 '+school));
+    const png=fs.readFileSync(file);
+    assert.equal(png.subarray(1,4).toString(),'PNG');
+    assert.equal(png.readUInt32BE(16),1200);
+    assert.equal(png.readUInt32BE(20),630);
+  }
+});
+
 test('all schools have crests, usable navigation and no score entry or calculator scripts',()=>{
   const css=read('kaito-sokuho/emblems.css');
   for(const [,file] of css.matchAll(/url\(([^)]+)\)/g))assert.ok(fs.existsSync('kaito-sokuho/'+file),file);

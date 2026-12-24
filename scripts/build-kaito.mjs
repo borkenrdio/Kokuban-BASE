@@ -7,6 +7,15 @@ const read = path => fs.readFileSync(path,'utf8').replace(/^\uFEFF/,'');
 let {updated,exams} = JSON.parse(read('scripts/kaito-exams.json'));
 const root = 'kaito-sokuho';
 const url = 'https://kokuban-base.com/'+root+'/';
+function shareCard(exam){
+  // New school pages can use the exam-wide card until their PNG is ready.
+  const specific=exam && fs.existsSync(root+'/ogp/'+exam.key+'.png');
+  const label=specific?exam.school+(exam.round?' '+exam.round:''):'中学入試';
+  return {
+    shareImage:url+'ogp/'+(specific?exam.key:'index')+'.png',
+    shareAlt:'2027年度 '+label+' 解答速報｜Kokuban BASE'
+  };
+}
 const timing='試験終了後6時間以内を目安に、解答を速報します。';
 const subjects = {国語:'kokugo',算数:'sansu',理科:'rika',社会:'shakai'};
 const weekdays = '日月火水木金土';
@@ -154,7 +163,7 @@ function buildSchool(e){
   if(files.length)schema.mainEntity={'@type':'ItemList',itemListElement:files.map((item,i)=>({...item,position:i+1}))};
   const {content,side}=renderSchool({e,rounds,guide,date,answers,subjects,subjectOrder,timing,image,credit,updated});
   const schoolTail=tail.replace('<aside id="teachers"',side+'<aside id="teachers"').replace('</aside>','</aside></div>');
-  const tokens={home:'/kaito-sokuho/',base:'/kaito-sokuho/',analysisLink:guide?'#study':'/kaito-sokuho/#analysis',title,desc,url:address,schema:JSON.stringify(schema),listStyles:''};
+  const tokens={...shareCard(e),home:'/kaito-sokuho/',base:'/kaito-sokuho/',analysisLink:guide?'#study':'/kaito-sokuho/#analysis',title,desc,url:address,schema:JSON.stringify(schema),listStyles:''};
   fs.mkdirSync(dest,{recursive:true});
   fs.writeFileSync(dest+'/index.html',(schoolHead+content+schoolTail).replace(/@@(\w+)@@/g,(_,k)=>tokens[k]));
 }
@@ -228,7 +237,7 @@ const title='2027年度 中学入試 解答速報｜関西の入試日程・学�
 const desc='2027年度の中学入試の解答を学校別・科目別に速報します。';
 const schema={'@context':'https://schema.org','@type':'CollectionPage',inLanguage:'ja',name:title,description:desc,url,dateModified:updated,mainEntity:{'@type':'ItemList',itemListElement:pdfs}};
 let html=template;
-const tokens={home:'#top',base:'',analysisLink:'#analysis',title,desc,url,schema:JSON.stringify(schema),
+const tokens={...shareCard(),home:'#top',base:'',analysisLink:'#analysis',title,desc,url,schema:JSON.stringify(schema),
   cards,schedule,guides,calendar,history,lastUpdate,
   listStyles:'\n<link rel="stylesheet" href="/kaito-sokuho/bulletin.css?v=school4">'};
 html=html.replace(/@@(\w+)@@/g,(_,key)=>{assert(key in tokens);return tokens[key]});
