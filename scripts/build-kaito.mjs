@@ -1,5 +1,6 @@
 // From the repository root: node scripts/build-kaito.mjs
 import {createHash} from 'node:crypto';
+import {renderSchool} from './kaito-school.mjs';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const read = path => fs.readFileSync(path,'utf8').replace(/^\uFEFF/,'');
@@ -119,44 +120,6 @@ const template=read('scripts/kaito-template.html')
   .replace('@@siteFooter@@',siteSection('footer'));
 const [head,tail]=template.split(/<!-- SCHOOL-BODY -->[\s\S]*?<!-- END-SCHOOL-BODY -->/);
 assert(tail);
-const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-function panelsFor(e,{key,available,session}){
-  const files=available.map(a=>a.file);
-  return available.map(({sub},i)=>{
-    const groups=answers[key]?.[sub];
-    if(!groups)return '';
-    const body=groups.map((group,j)=>{
-      const cells=group.map(([label,value])=>'<div><dt>'+escape(label)+'</dt><dd>'+escape(value)+'</dd></div>').join('\n');
-      return '<h3>大問'+(j+1)+'</h3><dl>'+cells+'</dl>';
-    }).join('\n');
-    return '<details id="'+(e.sessions?key+'-':'')+subjects[sub]+'"><summary>'+(e.sessions?session.round+'　':'')+sub+'の解答</summary>'+body+
-      '<a class="print" href="'+files[i].url+'" target="_blank" rel="noopener">'+e.school+' '+sub+'解答PDFを開く ↗</a></details>';
-  }).join('\n');
-}
-
-function timetable(e,rounds){
-  const ready=rounds.some(r=>r.available.length);
-  const blocks=rounds.map(({session,key,available,target})=>{
-    const items=target.map(sub=>{
-      const stats=session.subjects[sub];
-      const link=available.find(a=>a.sub===sub)?.link;
-      return `<div><dt>${sub}</dt><dd>${stats?stats[0]+'分　'+stats[1]+'点':''}</dd><dd class="pdfs">${link||'<span>未掲載</span>'}</dd></div>`;
-    }).join('\n');
-    return `<div class="session" id="${key}">
-<h3>${session.round}<time datetime="${session.date}">${date(session.date)}</time></h3>
-<dl>${items}</dl></div>`;
-  }).join('\n');
-  return `<section class="plan">
-<h2>入試日程と科目別解答</h2>
-<p>${e.guide}</p>
-${blocks}
-</section>
-<section class="release">
-<h2>解答の公開について</h2>
-<p>${ready?'公開済みの科目は上のリンクから解答PDFを開けます。':''}${timing}</p>
-</section>`;
-}
-
 const photos=JSON.parse(read('scripts/kaito-photos.json'));
 function campus(e){
   const photo=photos[e.key];
@@ -176,8 +139,6 @@ function campus(e){
 function buildSchool(e){
   const rounds=allRounds.filter(r=>r.school===e);
   const files=rounds.flatMap(r=>r.available.map(a=>a.file));
-  const links=rounds.flatMap(r=>r.available.map(a=>a.link)).join('\n');
-  const panels=rounds.map(r=>panelsFor(e,r)).filter(Boolean).join('\n');
   const short=e.short||e.school;
   const dest=root+'/2027/'+e.key;
   const address=url+'2027/'+e.key+'/';
@@ -186,35 +147,16 @@ function buildSchool(e){
   const {image,credit}=campus(e);
   const guidePath='scripts/kaito-analysis/'+e.key+'.html';
   const guide=fs.existsSync(guidePath)?read(guidePath).trim():'';
-  const [contents,article]=guide.split('<!-- article -->');
-  if(guide)assert(article,'Missing article in '+guidePath);
-  const schoolHead=guide?head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=2">\n</head>'):head;
+  const schoolHead=head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=school3">\n<script src="/kaito-sokuho/study-score.js?v=school3" defer></script>\n</head>');
   const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,url:address,description:desc,
     inLanguage:'ja',dateModified:e.updated||updated,isPartOf:{'@type':'CollectionPage',url},
     about:{'@type':'School',name:e.school,alternateName:short}};
   if(files.length)schema.mainEntity={'@type':'ItemList',itemListElement:files.map((item,i)=>({...item,position:i+1}))};
-  const meta=e.sessions?'<b class="state">'+(files.length?'解答公開中':'解答未掲載')+'</b>':
-    '<time datetime="'+e.date+'">'+date(e.date)+'実施</time>';
-  const content=`
-<div class="school">
-<div class="identity">
-<p class="location">2027年度　${e.region}${e.round?'　'+e.round:''}</p>
-<h1>${e.school} <span>解答速報</span></h1>
-<div class="meta"><p>${meta}</p><small>${updatedLabel(e.updated||updated)} 更新</small></div>
-</div>
-${image}
-</div>${guide?'\n'+contents.trim():''}
-${e.sessions?timetable(e,rounds):`<section class="keys">
-<h2>科目別解答（PDF）</h2>
-<div class="pdfs">${links}</div>
-</section>`}
-${panels?'<section class="check" id="check"><h2>画面で答え合わせ</h2>'+panels+'</section>':''}${guide?'\n'+article.trim():''}
-<a class="exam-home" href="/kaito-sokuho/">← 入試トップへ戻る</a>
-${credit?'<div class="credit" data-nosnippet>'+credit+'</div>':''}
-`;
+  const {content,side}=renderSchool({e,rounds,guide,date,answers,subjects,subjectOrder,timing,image,credit,updated});
+  const schoolTail=tail.replace('<aside id="teachers"',side+'<aside id="teachers"').replace('</aside>','</aside></div>');
   const tokens={home:'/kaito-sokuho/',base:'/kaito-sokuho/',analysisLink:guide?'#study':'/kaito-sokuho/#analysis',title,desc,url:address,schema:JSON.stringify(schema),listStyles:''};
   fs.mkdirSync(dest,{recursive:true});
-  fs.writeFileSync(dest+'/index.html',(schoolHead+content+tail).replace(/@@(\w+)@@/g,(_,k)=>tokens[k]));
+  fs.writeFileSync(dest+'/index.html',(schoolHead+content+schoolTail).replace(/@@(\w+)@@/g,(_,k)=>tokens[k]));
 }
 
 for(const e of exams)buildSchool(e);
@@ -229,8 +171,8 @@ const results=publishedRounds.map(({school:e,key,session,available,target})=>{
   const mark=e.emblem?`<span class="emblem ${e.emblem}" aria-hidden="true"></span>`:'';
   const ready=available.length===target.length;
   const state=ready?'全'+target.length+'科目公開済み':available.length+' / '+target.length+'科目公開';
-  const announcement=session.announcement;
-  const release=announcement?`<span>合格発表 <time datetime="${announcement}+09:00">${date(announcement.slice(0,10)).slice(5)} ${announcement.slice(11).replace(/^0/,'')}</time></span>`:'';
+  const announcement=session.announcement||e.announcement;
+  const release=announcement?`<span>合格発表 <time datetime="${announcement}+09:00">${date(announcement.slice(0,10)).slice(5)} ${announcement.slice(11).replace(/^0/,'')}</time>${session.announcementNote||e.announcementNote||''}</span>`:'';
   const firstAnswer=available.find(a=>answers[key]?.[a.sub]);
   const checkTarget=e.sessions&&firstAnswer?key+'-'+subjects[firstAnswer.sub]:'check';
   const check=firstAnswer?`<a href="${schoolURL(e)}#${checkTarget}">画面で答え合わせ</a>`:'';

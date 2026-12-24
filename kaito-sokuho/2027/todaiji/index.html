@@ -24,7 +24,8 @@
 <script src="/assets/analytics.js?v=20261111" defer></script>
 <script src="/assets/site.js?v=exam-news1" defer></script>
 <script src="/kaito-sokuho/page.js?v=exam-news1" defer></script>
-<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=2">
+<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=school3">
+<script src="/kaito-sokuho/study-score.js?v=school3" defer></script>
 </head>
 <body id="top">
 <svg style="display:none" aria-hidden="true"><symbol id="doc" viewBox="0 0 20 20"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M4 1.5h8L17 7v11.5H4zM12 1.5V7h5M6 15C12 12 12 7 10 7S11 15 15 13C15 11 8 11 6 15"/></g></symbol></svg>
@@ -54,34 +55,21 @@
 <main id="kaito-sokuho" class="wrap">
 <div class="content">
 
-<div class="school">
-<div class="identity">
-<p class="location">2027年度　奈良県</p>
-<h1>東大寺学園中学校 <span>解答速報</span></h1>
-<div class="meta"><p><b class="state">解答未掲載</b></p><small>12月20日 更新</small></div>
+<div class="exam-hero" id="study-index">
+<div class="heading"><div>
+<p>2027年度　奈良県　<span>3教科・4教科</span></p>
+<h1>東大寺学園中学校 <span>解答速報</span></h1></div></div>
+<div class="release-line"><span class="state-label">1月18日より順次公開予定</span><small>更新 12月20日（日）</small></div>
+<dl class="dates"><div><dt>試験日</dt><dd>1月18日（月）</dd></div><div><dt>合格発表</dt><dd><time datetime="2027-01-20T11:00+09:00">1月20日（水） 11:00</time><small>Web発表</small></dd></div></dl>
 </div>
-<img class="facade" src="/kaito-sokuho/campus/todaiji.jpg" alt="東大寺学園中学校（2008年撮影）" width="180" height="115">
-</div>
-<div class="study-index" id="study-index" role="navigation" aria-label="東大寺学園中学校の入試分析">
-<a href="#study">2027年度の入試</a><a href="#study-jp">国語対策</a><a href="#study-math">算数対策</a><a href="#study-science">理科対策</a><a href="#study-social">社会対策</a><a href="#study-score">得点計算</a>
-</div>
-<section class="plan">
-<h2>入試日程と科目別解答</h2>
-<p>各教科100点満点です。3教科受験は国語・算数・理科の合計を400点満点に換算します。4教科受験はこの換算点と社会を含む4教科の合計の高い方が総合点です。</p>
-<div class="session" id="todaiji-0118">
-<h3>3教科・4教科<time datetime="2027-01-18">2027年1月18日（月）</time></h3>
-<dl><div><dt>国語</dt><dd>60分　100点</dd><dd class="pdfs"><span>未掲載</span></dd></div>
-<div><dt>算数</dt><dd>60分　100点</dd><dd class="pdfs"><span>未掲載</span></dd></div>
-<div><dt>理科</dt><dd>50分　100点</dd><dd class="pdfs"><span>未掲載</span></dd></div>
-<div><dt>社会</dt><dd>50分　100点</dd><dd class="pdfs"><span>未掲載</span></dd></div></dl></div>
-</section>
-<section class="release">
-<h2>解答の公開について</h2>
-<p>試験終了後6時間以内を目安に、解答を速報します。</p>
-</section>
+<section id="check"><h2>入試日程・試験科目</h2>
 
+<div class="round-block" id="todaiji-0118"><h3>3教科・4教科<time datetime="2027-01-18">1月18日（月）</time></h3><dl class="exam-subjects"><div class="kokugo"><dt>国語</dt><dd>60分　100点</dd></div><div class="sansu"><dt>算数</dt><dd>60分　100点</dd></div><div class="rika"><dt>理科</dt><dd>50分　100点</dd></div><div class="shakai"><dt>社会</dt><dd>50分　100点</dd></div></dl>
+</div>
+<p class="exam-note">各教科100点満点です。3教科受験は国語・算数・理科の合計を400点満点に換算します。4教科受験はこの換算点と社会を含む4教科の合計の高い方が総合点です。</p>
+<p class="exam-note">試験終了後6時間以内を目安に、解答を速報します。</p></section>
 <article class="study" aria-labelledby="study-title">
-<section id="study">
+<section id="study"><h2>入試分析のポイント</h2><div class="topics"><a class="kokugo" href="#study-jp"><b>国語</b>短い記述と100字記述の下書きを変える</a><a class="sansu" href="#study-math"><b>算数</b>同じ量を足すと、濃度の差はどうなるか</a><a class="rika" href="#study-science"><b>理科</b>大問が一つ増えた年の時間の使い方</a><a class="shakai" href="#study-social"><b>社会</b>漁獲量と養殖の収獲量を分ける</a></div>
 <h2 id="study-title">東大寺学園中学校の入試対策と過去問分析</h2>
 <p>1月18日（月）の入試では国語と算数が各60分、理科と社会が各50分です。<strong>配点はどの教科も100点</strong>。普段、理科を40分で解いている人も、東大寺学園の過去問は一度50分を測り、最後の10分をどこに使うと得点が伸びるかを確かめましょう。</p>
 <h3>社会の目安は、国算理の平均点</h3>
@@ -119,35 +107,36 @@
 <p>2025年度は水力発電やレタスの収穫量、2026年度大問3では青森・富山・愛媛の水産統計が登場しました。魚の名前を見て有名な県を思い出した後に、表が何を数えているかを確認するひと手間が必要です。</p>
 <p>例えば、天然のブリが水揚げされる地域と、海でブリを育てて出荷する地域では、上位に来る統計の列が違います。まず二つの列の見出しを囲み、候補の県の海岸の形や海流と照らします。一つの数値で決めず、別の魚の列で残った県にも説明がつくかを確認してください。</p>
 </section>
-<section id="study-score">
-<h2>3教科・4教科の得点計算</h2>
-<p>3教科受験は国算理の合計を4/3倍します。4教科受験は同じ換算点と4科合計を比べ、高い方を使います。いずれも400点満点です。</p>
-<div class="study-calc" data-score-school="todaiji" hidden>
-<h3>自分の点数で試す</h3>
-<p>3科を受験した場合は社会を空欄にしてください。</p>
-<div class="study-inputs">
-<label>国語<input type="number" data-label="国語" inputmode="numeric" min="0" max="100" required placeholder="点数"> / 100点</label>
-<label>算数<input type="number" data-label="算数" inputmode="numeric" min="0" max="100" required placeholder="点数"> / 100点</label>
-<label>理科<input type="number" data-label="理科" inputmode="numeric" min="0" max="100" required placeholder="点数"> / 100点</label>
-<label>社会<input type="number" data-label="社会" inputmode="numeric" min="0" max="100" placeholder="点数"> / 100点</label>
-</div>
-<output aria-live="polite" aria-atomic="true"></output>
-<small>小数第3位を四捨五入した参考値です。合否を判定するものではありません。</small>
-</div>
-<script src="/kaito-sokuho/study-score.js?v=1" defer></script>
-</section>
+
 <section id="study-practice">
 <h2>最後の10分の使い道を比べる</h2>
 <p>理科を40分まで解いたら、未着手の設問に印を付けます。残り10分を、ある年度では未着手の問題に、別の年度では計算や記号の見直しに使います。増えた点数と直せたミスの種類を比べ、自分にとって効果のある順序を決めておきましょう。</p>
 <p class="study-note">参照資料　東大寺学園中学校 2027年度生徒募集要項、2025・2026年度の算数・社会と2025年度理科、進学館「東大寺学園中学校 2026年度入試分析」</p>
-<a class="study-back" href="#study-index">↑ 東大寺学園中学校の目次と解答へ戻る</a>
+<a class="study-back" href="#study-index">↑ 東大寺学園中学校のページ上部へ戻る</a>
 </section>
-</article>
+</article><section id="study-score" class="score">
+<h2>得点計算シミュレーション</h2>
+<dl class="comparison"><div><dt>3科受験</dt><dd>国算理の合計 × 4/3</dd></div><div><dt>4科受験</dt><dd>3科換算と4科合計の高い方</dd></div></dl>
+<div class="calculator" data-score-school="todaiji" hidden>
+
+<fieldset class="modes" hidden><legend>受験方式</legend><label><input type="radio" name="受験方式" value="4" checked><span>4科受験</span></label><label><input type="radio" name="受験方式" value="3"><span>3科受験</span></label></fieldset>
+<div class="score-group"><div class="fields"><label>国語<small> / 100点</small><input type="number" inputmode="numeric" data-label="国語" min="0" max="100" required></label><label>算数<small> / 100点</small><input type="number" inputmode="numeric" data-label="算数" min="0" max="100" required></label><label>理科<small> / 100点</small><input type="number" inputmode="numeric" data-label="理科" min="0" max="100" required></label><label>社会<small> / 100点</small><input type="number" inputmode="numeric" data-label="社会" min="0" max="100" required></label></div></div>
+<output aria-live="polite" aria-atomic="true"></output>
+<small>小数第3位を四捨五入した参考値です。合否を判定するものではありません。</small>
+</div>
+<details class="rules" open><summary>配点・計算方法</summary>
+
+<p>3教科受験は国算理の合計を4/3倍します。4教科受験は同じ換算点と4科合計を比べ、高い方を使います。いずれも400点満点です。</p>
+</details>
+</section><section id="exam-info"><h2>入試日程・合格発表</h2><div class="school-info">
+<div><h3>東大寺学園中学校　3教科・4教科</h3><dl class="dates"><div><dt>試験日</dt><dd>1月18日（月）</dd></div><div><dt>合格発表</dt><dd><time datetime="2027-01-20T11:00+09:00">1月20日（水） 11:00</time><small>Web発表</small></dd></div></dl>
+<p class="exam-note">正式な合否は各校の発表でご確認ください。</p></div><img class="facade" src="/kaito-sokuho/campus/todaiji.jpg" alt="東大寺学園中学校（2008年撮影）" width="180" height="115"></div>
+<div class="credit" data-nosnippet>写真　<a href="https://commons.wikimedia.org/wiki/File:Todaiji_High_School-002.jpg">Kazukiokumura（2008年撮影）</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div></section>
 <a class="exam-home" href="/kaito-sokuho/">← 入試トップへ戻る</a>
-<div class="credit" data-nosnippet>写真　<a href="https://commons.wikimedia.org/wiki/File:Todaiji_High_School-002.jpg">Kazukiokumura（2008年撮影）</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></div>
+<nav class="mobile-jumps" aria-label="解答速報のショートカット"><a href="#check"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h12M9 12h12M9 19h12M2 4l2 2 3-4M2 11l2 2 3-4M2 18l2 2 3-4"/></svg>解答一覧</a><a href="#study-score"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20H5zM8 6h8v3H8zM9 13h.2m5.6 0h.2M9 17h.2m5.6 0h.2"/></svg>得点計算</a><a href="#study"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-4m5 4V7m5 9V4"/></svg>入試分析</a><a href="/kaito-sokuho/"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20M5 21V8l7-5 7 5v13M10 21v-6h4v6M12 9v1"/></svg>他の学校</a></nav>
 
 </div>
-<aside id="teachers" aria-label="教育関係者の方へ" data-nosnippet>
+<div class="school-side"><nav class="side-jumps" aria-label="ページ内メニュー"><h2>東大寺学園中学校 <span>3教科・4教科</span></h2><a href="#check"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h12M9 12h12M9 19h12M2 4l2 2 3-4M2 11l2 2 3-4M2 18l2 2 3-4"/></svg>解答一覧</a><a href="#study-score"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20H5zM8 6h8v3H8zM9 13h.2m5.6 0h.2M9 17h.2m5.6 0h.2"/></svg>自己採点・得点計算</a><a href="#study"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-4m5 4V7m5 9V4"/></svg>入試分析</a><div><a class="kokugo" href="#study-jp">国語の解説</a><a class="sansu" href="#study-math">算数の解説</a><a class="rika" href="#study-science">理科の解説</a><a class="shakai" href="#study-social">社会の解説</a></div><a href="#exam-info"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v16H3zM7 3v5m10-5v5M3 11h18"/></svg>入試日程・合格発表</a></nav><aside id="teachers" aria-label="教育関係者の方へ" data-nosnippet>
   <h2>教育関係者の方へ</h2>
   <p>入試問題を大きく映し、図や式を書き込みながら解説できる電子黒板。授業での使い方や機種選びをご紹介します。</p>
   <div class="teacher-links">
@@ -156,7 +145,7 @@
     <a href="/contact/">導入を相談する</a>
   </div>
   <p id="offer" hidden>2027年1月31日までのお問い合わせで送料無料</p>
-</aside>
+</aside></div>
 </main>
 <p class="exam-operator">解答速報の運営　<a href="/company/">株式会社idea spot</a></p>
 <footer class="site-footer">

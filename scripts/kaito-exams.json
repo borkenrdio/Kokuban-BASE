@@ -98,7 +98,9 @@
             "国語": null
           }
         }
-      ]
+      ],
+      "announcement": "2027-01-19T10:30",
+      "announcementNote": "ごろ"
     },
     {
       "key": "koyo",
@@ -127,7 +129,9 @@
             "算数": [55, 100]
           }
         }
-      ]
+      ],
+      "announcement": "2027-01-18T16:00",
+      "announcementNote": "校内掲示"
     },
     {
       "key": "kobe-jogakuin",
@@ -149,7 +153,9 @@
             "理科": [45, 100]
           }
         }
-      ]
+      ],
+      "announcement": "2027-01-19T13:00",
+      "announcementNote": "Web出願サイト"
     },
     {
       "key": "rakusei",
@@ -181,7 +187,9 @@
             "社会": [40, 80]
           }
         }
-      ]
+      ],
+      "announcement": "2027-01-18T17:00",
+      "announcementNote": "予定"
     },
     {
       "key": "takatsuki",
@@ -201,7 +209,9 @@
             "算数": [60, 120],
             "理科": [40, 80],
             "社会": [40, 80]
-          }
+          },
+          "announcement": "2027-01-17T10:00",
+          "announcementNote": "校内掲示・Webは11:00から"
         },
         {
           "round": "B日程",
@@ -210,7 +220,9 @@
             "国語": [60, 120],
             "算数": [60, 120],
             "理科": [40, 80]
-          }
+          },
+          "announcement": "2027-01-19T10:00",
+          "announcementNote": "校内掲示・Webは11:00から"
         }
       ]
     },
@@ -234,7 +246,9 @@
             "社会": [40, 80]
           }
         }
-      ]
+      ],
+      "announcement": "2027-01-17T13:00",
+      "announcementNote": "Web発表"
     },
     {
       "key": "nishiyamato",
@@ -256,7 +270,9 @@
             "社会": [40, 100]
           }
         }
-      ]
+      ],
+      "announcement": "2027-01-18T10:00",
+      "announcementNote": "Web発表"
     },
     {
       "key": "todaiji",
@@ -278,7 +294,9 @@
             "社会": [50, 100]
           }
         }
-      ]
+      ],
+      "announcement": "2027-01-20T11:00",
+      "announcementNote": "Web発表"
     }
   ]
 }
