@@ -13,12 +13,12 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kokuban-base.com/assets/ogp-juku.png">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/kaito-sokuho/page.css?v=campus1">
+<link rel="stylesheet" href="/kaito-sokuho/page.css?v=campus1">@@listStyles@@
 <script type="application/ld+json">@@schema@@</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GSSKLZ6EDH"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-GSSKLZ6EDH');</script>
 <script src="/assets/analytics.js?v=20261111" defer></script>
-<script src="/kaito-sokuho/page.js?v=campus1" defer></script>
+<script src="/kaito-sokuho/page.js?v=@@scriptVersion@@" defer></script>
 </head>
 <body>
 <svg style="display:none" aria-hidden="true"><symbol id="doc" viewBox="0 0 20 20"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M4 1.5h8L17 7v11.5H4zM12 1.5V7h5M6 15C12 12 12 7 10 7S11 15 15 13C15 11 8 11 6 15"/></g></symbol></svg>
@@ -31,21 +31,29 @@
 <main id="kaito-sokuho" class="wrap">
 <div class="content">
 <!-- SCHOOL-BODY -->
-<div class="hero">
-<h1>2027年度 中学入試 解答速報</h1>
-<div class="meta"><p>@@timing@@</p><small>@@updated@@ 更新</small></div>
+<div class="hero bulletin">
+<div class="bulletin-inner">
+<h1><span>2027年度</span> 中学入試 解答速報</h1>
+<div class="meta"><p>@@timing@@</p></div>
+<p class="compact-timing">試験終了後6時間以内を目安に公開。</p>
 </div>
-<div class="search" hidden>
+</div>
+<div class="bulletin-body">
+<div class="bulletin-heading">
+<h2 id="latest">最新の解答速報</h2>
+<div class="bulletin-tools">
+<time datetime="@@isoDate@@">@@fullDate@@ 更新</time>
+<button type="button" aria-expanded="false" aria-controls="school-search" hidden>学校名で検索</button>
+</div>
+</div>
+<div class="search" id="school-search" hidden>
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15 15 6 6"/></svg>
 <input type="search" placeholder="学校名を検索（例：灘中学校）" aria-label="公開済み・掲載予定の学校名で検索">
 <button type="button" hidden>クリア</button>
 </div>
 <p role="status"></p>
-<section id="answers">
-<h2>最新の解答速報</h2>
-<table aria-label="学校別の解答速報">
-<thead><tr><th scope="col">日付</th><th scope="col">学校名</th><th scope="col">方式</th><th scope="col">科目（PDF）</th></tr></thead>
-<tbody>@@cards@@</tbody></table>
+<section id="answers" aria-labelledby="latest">
+@@cards@@
 </section>
 <section id="schedule">
 <h2>関西の掲載予定校</h2>
@@ -53,9 +61,10 @@
 <p class="note">2027年1月の入試は、学校・科目ごとに順次掲載します。<a href="https://vmoshi.com/wp2/wp-content/uploads/2027-jh-nittei.pdf">日程の出典（PDF）</a></p>
 @@featured@@
 </section>
+</div>
 <!-- END-SCHOOL-BODY -->
 </div>
-<div class="services" data-nosnippet>
+<div class="services" data-nosnippet>@@sidebarPromo@@
 <aside id="teachers" aria-label="Kokuban BASEの学習塾向けサービス">
 <p class="audience">学習塾の経営者・先生へ</p>
 <h2>これからの塾に、<br>AIをどう取り入れるか。</h2>

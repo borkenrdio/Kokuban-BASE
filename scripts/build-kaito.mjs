@@ -37,7 +37,7 @@ for(const e of exams){
       assert(bytes.subarray(0,5).toString()==='%PDF-',path);
       const label=e.school+' '+session.round+' '+sub+'解答例';
       const link='<a href="/kaito-sokuho/'+path+'" aria-label="'+label+' PDFを開く" target="_blank" rel="noopener"><svg width="14" height="14" aria-hidden="true"><use href="#doc"/></svg>'+sub+'解答</a>';
-      available.push({sub,link,file:{'@type':'ListItem',name:label,url:url+path}});
+      available.push({sub,link,path,label,file:{'@type':'ListItem',name:label,url:url+path}});
       if(e.sessions)published.push([path,createHash('sha256').update(bytes).digest('hex'),answers[key]?.[sub]]);
     }
     allRounds.push({school:e,key,session,available,target});
@@ -181,27 +181,55 @@ ${panels?'<section class="check"><h2>画面で答え合わせ</h2>'+panels+'</se
 <a class="exam-home" href="/kaito-sokuho/">← 入試トップへ戻る</a>
 ${credit?'<div class="credit" data-nosnippet>'+credit+'</div>':''}
 `;
-  const tokens={home:'/kaito-sokuho/',homeLabel:'← 入試トップへ戻る',plan:'/kaito-sokuho/#schedule',title,desc,url:address,schema:JSON.stringify(schema)};
+  const tokens={home:'/kaito-sokuho/',homeLabel:'← 入試トップへ戻る',plan:'/kaito-sokuho/#schedule',title,desc,url:address,schema:JSON.stringify(schema),listStyles:'',scriptVersion:'campus1',sidebarPromo:''};
   fs.mkdirSync(dest,{recursive:true});
   fs.writeFileSync(dest+'/index.html',(schoolHead+content+tail).replace(/@@(\w+)@@/g,(_,k)=>tokens[k]));
 }
 
 for(const e of exams)buildSchool(e);
 const pdfs=publishedRounds.flatMap(r=>r.available.map(a=>a.file)).map((file,i)=>({...file,position:i+1}));
-const cards=publishedRounds.map(({school:e,key,session,available})=>{
-  const links=available.map(a=>a.link).join('\n');
+const promo=`<a class="board-promo" href="/denshikokuban/" data-nosnippet>
+<span class="brand">Kokuban BASE</span>
+<strong>教育機関の電子黒板なら</strong>
+<span>詳しく見る 〉</span>
+</a>`;
+
+function examInfo(e,session){
+  const announcement=session.announcement;
+  const release=announcement?date(announcement.slice(0,10)).slice(5)+' '+announcement.slice(11).replace(/^0/,''):'';
+  const expires=new Date(Date.parse((e.updated||session.date)+'T00:00:00+09:00')+7*86400000);
+  const badge=e.updated===updated?`<span class="fresh" data-new-until="${expires.toISOString()}" hidden>NEW</span>`:'';
+  return `<span class="round">${session.round}</span>${badge}
+<span class="dates"><span>試験日</span><time datetime="${session.date}">${date(session.date).slice(5)}</time>
+${release?`<span>合格発表</span><time datetime="${announcement}+09:00">${release}</time>`:''}</span>`;
+}
+const subjectOrder=['算数','国語','理科','社会'];
+const cards=publishedRounds.map(({school:e,key,session,available},index)=>{
+  const sorted=[...available].sort((a,b)=>subjectOrder.indexOf(a.sub)-subjectOrder.indexOf(b.sub));
+  const links=sorted.map(({path,label,sub})=>
+    `<a class="${subjects[sub]}" href="/kaito-sokuho/${path}" target="_blank" rel="noopener" aria-label="${label} PDFを開く">${sub}の解答</a>`).join('\n');
   const href=schoolURL(e)+(e.sessions?'#'+key:'');
-  return `<tr>
-<td><time datetime="${session.date}" aria-label="${date(session.date)}">${session.date.slice(5).replace('-','.')}</time></td>
-<th scope="row"><a class="key-link" href="${href}" aria-label="${e.school}の解答速報">${e.school}</a></th>
-<td>${session.round}</td><td><div class="pdfs">${links}</div></td>
-</tr>`;
+  const mark=e.emblem?`<span class="emblem ${e.emblem}" aria-hidden="true"></span>`:`<span class="region">${e.region}</span>`;
+  const analysis=fs.existsSync('scripts/kaito-analysis/'+e.key+'.html')?
+    `<a class="analysis" href="${schoolURL(e)}#study" aria-label="${e.school}の入試分析を見る">
+<span><strong>入試分析</strong>教科別の解説・得点計算</span><b>分析を見る</b></a>`:'';
+  return `<article class="answer-row">
+<div class="crest">${mark}</div>
+<div class="exam-info"><h3><a class="key-link" href="${href}" aria-label="${e.school}の解答速報">${e.school}</a></h3>${examInfo(e,session)}</div>
+${analysis}
+<div class="pdfs">${links}</div>
+</article>${index===0?promo:''}`;
 }).join('\n');
 const title='2027年度 中学入試 解答速報｜関西の入試日程・学校別解答PDF｜Kokuban BASE';
 const desc='2027年度の中学入試の解答を学校別・科目別に速報します。';
 const schema={'@context':'https://schema.org','@type':'CollectionPage',inLanguage:'ja',name:title,description:desc,url,dateModified:updated,mainEntity:{'@type':'ItemList',itemListElement:pdfs}};
 let html=template;
-const tokens={home:'#top',homeLabel:'解答速報',timing,plan:'#schedule',title,desc,url,schema:JSON.stringify(schema),cards,schedule,featured,updated:updatedLabel(updated)};
+const tokens={home:'#top',homeLabel:'解答速報',timing,plan:'#schedule',title,desc,url,schema:JSON.stringify(schema),cards,schedule,featured};
+tokens.listStyles='\n<link rel="stylesheet" href="/kaito-sokuho/bulletin.css?v=1">';
+tokens.scriptVersion='bulletin1';
+tokens.sidebarPromo=promo;
+tokens.isoDate=updated;
+tokens.fullDate=date(updated).split('（')[0];
 html=html.replace(/@@(\w+)@@/g,(_,key)=>{assert(key in tokens);return tokens[key]});
 fs.writeFileSync(root+'/index.html',html);
 if(changed)fs.writeFileSync('scripts/kaito-exams.json',JSON.stringify({updated,exams},null,2).replace(/\[\s+(\d+),\s+(\d+)\s+\]/g,'[$1, $2]')+'\n');

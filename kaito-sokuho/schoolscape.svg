@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 140" fill="none" stroke="#1946bd" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="tree">
+      <path fill="#e5f6ff" d="M0 0Q-5-13-20-18C-35-20-38-36-28-41Q-30-53-17-54C-14-68 12-70 15-55Q31-55 27-41C41-38 35-21 23-19Q5-14 0 0Z"/>
+      <path d="M0 10V-49M0-16L17-33M0-27L-14-40M0-36L9-46M-1-10L-18-26M11-27L22-29M-10-19L-19-19"/>
+    </g>
+    <path id="cloud" fill="#f1fbff" d="M0 0Q1-9 16-7Q21-20 33-14C42-29 61-25 64-14Q74-18 79-10Q92-12 96 0H0Z"/>
+    <path id="bush" fill="#e7f6ff" d="M0 0Q3-13 19-10Q24-19 33-15Q46-29 57-16Q71-19 74-9Q88-10 90 0Z"/>
+    <g id="windows" fill="#d0e7ff">
+      <path d="M0 0h7v10H0zM15 0h7v10h-7zM30 0h7v10h-7z"/>
+    </g>
+    <g id="wing">
+      <path fill="#effaff" d="M-93 132V72H-20V132M-97 72V67L-83 62L-17 59V72Z"/>
+      <path d="M-93 67H-20M-88 73V125"/>
+      <use href="#windows" x="-77" y="81"/><use href="#windows" x="-77" y="103"/>
+    </g>
+  </defs>
+  <g stroke="#f5a000" stroke-width="2">
+    <circle cx="666" cy="40" r="11"/>
+    <path d="M666 15v8m0 34v8m-25-25h8m34 0h8m-43-18 6 6m24 24 6 6m0-36-6 6m-24 24-6 6"/>
+  </g>
+  <use href="#cloud" x="32" y="60"/><use href="#cloud" x="465" y="43"/>
+  <use href="#tree" x="201" y="122"/><use href="#tree" x="610" y="122"/>
+  <g transform="translate(351)">
+    <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+    <path fill="#f5fcff" d="M-22 132V46L0 36L22 46V132Z"/>
+    <path d="M0 37V15q8 5 16 2v8q-7 4-16-1M-25 48V43L0 32L25 43V48L0 37Z"/>
+    <circle cy="57" r="8.5"/><path d="M-3 53L0 57L4 54"/>
+    <path fill="#c5e4ff" d="M-11 77h7v11h-7zM4 77h7v11H4z"/>
+    <path fill="#ecf8ff" d="M-25 132V99H25V132M-27 99V95H27V99Z"/>
+    <path d="M-15 132V117C-15 100 15 100 15 117V132M-10 132V115H10V132M0 115V132"/>
+  </g>
+  <use href="#tree" transform="translate(517 124) scale(.82)"/>
+  <use href="#bush" x="45" y="132"/><use href="#bush" x="82" y="132"/>
+  <use href="#bush" transform="translate(212 132) scale(.76)"/><use href="#bush" transform="translate(256 132) scale(.74 .53)"/>
+  <use href="#bush" transform="translate(386 132) scale(.77 .54)"/><use href="#bush" transform="translate(433 132) scale(.78)"/>
+  <use href="#bush" transform="translate(527 132) scale(.76)"/><use href="#bush" x="633" y="132"/>
+  <path d="M5 132H735"/>
+</svg>

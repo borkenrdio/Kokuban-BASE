@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 155">
+  <defs>
+    <linearGradient id="screen" x1="0" x2="1" y2="1"><stop stop-color="#34745a"/><stop offset=".55" stop-color="#155335"/><stop offset="1" stop-color="#073b28"/></linearGradient>
+    <linearGradient id="metal"><stop stop-color="#e2e6eb"/><stop offset=".04" stop-color="#777e80"/><stop offset=".6" stop-color="#303437"/><stop offset=".99" stop-color="#929595"/><stop offset="1" stop-color="#0e1118"/></linearGradient>
+  </defs>
+  <path stroke="url(#metal)" stroke-width="11" d="M35 110l-3 51M186 110l1 51"/>
+  <path fill="#0b1420" d="M14 24L202 5l8 6v123L5 129Z"/>
+  <path fill="#1e2024" stroke="url(#metal)" stroke-width="4" d="M14 23L203 5V130L5 127Z"/>
+  <path fill="url(#screen)" stroke="#060c13" stroke-width="3" d="M19 28L198 12V121L11 120Z"/>
+  <g fill="none" stroke-linejoin="round">
+    <path stroke="#ffdd3c" stroke-width="2.5" d="M112 44V100M112 91H121V101"/>
+    <path stroke="#fffff2" stroke-width="3" d="M52 100L112 44L159 101Z"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="17" font-weight="bold" fill="white">
+    <text x="106" y="37">A</text><text x="36" y="106">B</text><text x="164" y="107">C</text>
+  </g>
+  <circle cx="19" cy="124" r="1.2" fill="#90ffc4"/>
+  <path stroke="#919798" d="M25 124h12M95 125h15"/>
+</svg>

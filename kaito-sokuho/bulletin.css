@@ -1,0 +1,259 @@
+/* Index only. The school pages keep their own typography and layout. */
+#kaito-sokuho {
+  --navy:#091737;
+  width:min(94%, 1420px);
+  grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+  gap:clamp(18px,2vw,32px);
+  padding-top:0;
+  font:500 16px/1.5 Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  color:var(--navy);
+}
+.content {display:contents}
+.bulletin {
+  grid-column:1/-1;
+  background:#d9efff;
+  box-shadow:0 0 0 100vmax #d9efff;
+  clip-path:inset(0 -100vmax);
+}
+.bulletin-inner {
+  padding:clamp(18px,1.4vw,24px) 0;
+  background:url(schoolscape.svg) right bottom / 47% auto no-repeat;
+}
+.bulletin h1 {font-size:clamp(26px,2.9vw,44px);font-weight:900;letter-spacing:.015em}
+.bulletin .meta {font-size:clamp(15px,1.4vw,21px);font-weight:700;margin-top:6px}
+.bulletin .meta small,.compact-timing {display:none}
+.bulletin-body,.services {min-width:0;container-type:inline-size}
+.bulletin-heading {display:flex;justify-content:space-between;align-items:center;gap:6px}
+.bulletin-heading h2,#schedule h2 {
+  margin:0;
+  font-size:clamp(22px,3.55cqw,34px);
+  font-weight:900;
+  line-height:1.2;
+  border-left:6px solid #0759be;
+  padding-left:.45em;
+}
+.bulletin-tools {text-align:right;line-height:1.3}
+.bulletin-tools time {display:block;font-weight:800;font-size:clamp(16px,2.65cqw,25px)}
+.bulletin-tools button {
+  font:700 clamp(13px,1.8cqw,16px)/1.5 var(--sans);
+  color:#164b8a;
+  padding:2px 0 2px 12px;
+  background:none;
+  cursor:pointer;
+  border:0;
+}
+.bulletin-tools button:before {
+  content:"";
+  display:inline-block;
+  margin-right:5px;
+  width:1em;
+  height:1em;
+  vertical-align:-.12em;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23164b8a' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 6 6'/%3E%3C/svg%3E");
+}
+.search {margin-top:10px;border-radius:8px}
+#answers {margin-top:1.6cqw;display:grid;gap:1.8cqw}
+.answer-row {
+  display:grid;
+  grid-template-columns:14% minmax(0,1fr) 41.5%;
+  align-items:center;
+  gap:1.6cqw 2cqw;
+  padding:1.5cqw 1.8cqw;
+  border:1.5px solid #94aaca;
+  border-radius:clamp(8px,1.35cqw,14px);
+  background:white;
+}
+.crest {
+  display:grid;
+  place-items:center;
+  border-right:2px solid #a2b5cf;
+  height:10.7cqw;
+  padding-right:1.6cqw;
+}
+.emblem {display:block;background:transparent center/contain no-repeat;width:100%;height:100%}
+.okayama-b {
+  background-image:url(campus/okayama-b-logo.png);
+  background-size:auto 100%;
+  background-position:left center;
+  width:11.6cqw;
+}
+.kaiyo-1 {background-image:url(campus/kaiyo-1-logo.png);transform:scale(1.09)}
+.region {color:#20528c;font-size:clamp(13px,2.1cqw,20px);font-weight:800}
+.exam-info {display:flex;flex-wrap:wrap;align-items:center;gap:.55cqw;min-width:0}
+.exam-info h3 {font-size:clamp(16px,2.65cqw,26px);line-height:1.3}
+.key-link {font-weight:900}
+.key-link:hover {text-decoration:underline}
+.round,.fresh {padding:.2em .55em;border-radius:2em;font-weight:750;font-size:clamp(11px,1.75cqw,17px);line-height:1.18}
+.round {background:linear-gradient(#e9ecf2,#d1d9e6)}
+.fresh {color:#fff;background:linear-gradient(#e33138,#ca192a)}
+.dates {
+  display:grid;
+  width:100%;
+  grid-template-columns:5.2em auto;
+  margin-top:.2em;
+  font-size:clamp(13px,1.95cqw,18px);
+  font-weight:650;
+  color:#39445c;
+  line-height:1.45;
+}
+.dates time {white-space:nowrap}
+.analysis,.board-promo {
+  display:flex;
+  color:white;
+  text-decoration:none;
+  background:linear-gradient(138deg,transparent 55%,#286fa135 55%,#286fa135 76%,transparent 76%),linear-gradient(115deg,#073d79,#0e4a84 65%,#083668);
+  border-radius:clamp(7px,1cqw,11px);
+}
+.analysis {
+  align-self:stretch;
+  align-items:center;
+  justify-content:space-between;
+  gap:.6cqw;
+  padding:1.35cqw;
+  font-weight:700;
+  font-size:clamp(11px,1.6cqw,16px);
+  line-height:1.4;
+}
+.analysis strong {display:block;font-size:clamp(19px,2.95cqw,28px)}
+.analysis b {
+  background:white;
+  color:#034b9f;
+  padding:.6em .9em;
+  font-size:clamp(13px,2.05cqw,20px);
+  line-height:1.2;
+  border-radius:2em;
+  box-shadow:0 3px 6px #00122973;
+  white-space:nowrap;
+}
+.analysis b:after,.pref summary small:after {
+  content:"";
+  display:inline-block;
+  width:.43em;
+  height:.43em;
+  border:solid currentColor;
+  border-width:.14em .14em 0 0;
+  transform:rotate(45deg);
+  margin:0 .15em .08em .4em;
+}
+.analysis:hover,.board-promo:hover {color:white;filter:brightness(1.1);text-decoration:none}
+.answer-row .pdfs {grid-column:1/-1;display:flex;gap:1cqw;flex-wrap:nowrap}
+.answer-row .pdfs a {
+  flex:1;
+  justify-content:center;
+  min-height:44px;
+  font-size:clamp(15px,2.32cqw,22px);
+  font-weight:800;
+  border-radius:clamp(6px,1cqw,10px);
+  padding:.35em 0;
+  text-decoration:none;
+  color:inherit;
+  gap:.45em;
+}
+.pdfs a.sansu {background:#d6efff}
+.pdfs a.kokugo {background:#fce2e3}
+.pdfs a.rika {background:#dff5dc}
+.pdfs a.shakai {background:#fff0d4}
+.answer-row .pdfs a:after {
+  content:"";
+  width:1.22em;height:1.22em;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23091737' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6'/%3E%3C/svg%3E");
+}
+.answer-row .pdfs a:hover {filter:brightness(.94);text-decoration:underline}
+#schedule {margin-top:3.5cqw}
+#schedule h2 {margin-bottom:1.5cqw}
+.pref {border-bottom:1px solid #c0cede}
+.pref summary {font-size:clamp(15px,2.25cqw,21px);padding:.42em 1.5em .42em .7em;gap:6px;font-weight:750}
+.pref summary small {margin-left:auto;font-size:inherit;gap:.45em;text-decoration:none;font-weight:750}
+.pref summary small:before {display:none}
+.pref summary small:after {color:#39445c}
+.pref details[open] summary small:after {transform:rotate(135deg)}
+.board-promo {
+  position:relative;
+  flex-direction:column;
+  justify-content:center;
+  gap:.15em;
+  overflow:hidden;
+  background-color:#07346b;
+  padding:2.5cqw 4cqw;
+  font-size:3.7cqw;
+  font-weight:700;
+  line-height:1.4;
+  min-height:24cqw;
+}
+.board-promo:after {
+  content:"";position:absolute;right:1%;bottom:-5%;width:34%;height:104%;
+  background:url(geometry-board.svg) center bottom/contain no-repeat;
+}
+.board-promo strong {font-size:5.13cqw;font-weight:800;letter-spacing:.02em}
+.board-promo .brand {font-size:5.05cqw}
+#answers .board-promo {display:none}
+.services .board-promo {margin-bottom:3cqw}
+#teachers {border:0;background:#eaf5fd;border-radius:11px;padding:3cqw 4cqw 4cqw;font-size:clamp(14px,3.65cqw,17px)}
+#teachers .audience {font-size:inherit}
+#teachers h2 {font-size:clamp(20px,6.15cqw,30px);line-height:1.3}
+#teachers>img {aspect-ratio:2.1;object-position:50% 42%}
+#teachers .contact {font-size:clamp(14px,4cqw,19px);padding:.78em .25em;background:#122344;border-radius:6px}
+#teachers .site-banner {display:block;background:none;color:var(--link);padding:0;margin-top:12px}
+#teachers .site-banner img,#teachers .site-banner strong {display:none}
+@media(max-width:1050px) {
+  #kaito-sokuho {grid-template-columns:100%;max-width:840px}
+  .services .board-promo {display:none}
+  #answers .board-promo {display:flex}
+  .board-promo {max-width:560px;width:100%;justify-self:center;font-size:clamp(13px,3vw,18px);min-height:0;padding:13px 18px}
+  .board-promo strong,.board-promo .brand {font-size:clamp(18px,4.7vw,29px)}
+  #teachers {display:flow-root;padding:18px;font-size:15px}
+  #teachers h2 {font-size:23px}
+  #teachers>img {float:left;width:45%;margin:3px 16px 12px 0}
+  #teachers .contact {font-size:16px}
+  .more {clear:both;margin-left:0}
+  .bulletin-inner {background-size:43% auto}
+}
+@media(max-width:740px) {
+  #kaito-sokuho {width:95.5%;gap:12px}
+  .bulletin-inner {position:relative;padding:2.6vw 0 2.7vw 2vw;background:none}
+  .bulletin-inner:after {
+    content:"";position:absolute;right:0;bottom:1.3vw;width:42%;height:90%;
+    background:url(schoolscape.svg) 46% bottom / 182% auto no-repeat;
+  }
+  .bulletin h1 {font-size:5.9vw;line-height:1.32;letter-spacing:.005em}
+  .bulletin h1 span {display:block;font-size:3.8vw;line-height:1.36;margin-bottom:.08em}
+  .bulletin .meta {display:none}
+  .compact-timing {display:block;margin-top:.16em;font-weight:700;font-size:2.85vw}
+  .bulletin-heading {border-bottom:1px solid #b8c8d9;padding:0 2px 5px}
+  .bulletin-heading h2,#schedule h2 {font-size:clamp(16px,4.8vw,28px);border-left:0;padding-left:0}
+  .bulletin-tools time {font-size:clamp(14px,4.05vw,23px)}
+  .bulletin-tools button {font-size:clamp(12px,3.05vw,16px);line-height:1.35}
+  #answers {gap:2.5cqw;margin-top:2.3cqw}
+  .answer-row {grid-template-columns:25% 1fr;gap:1.5cqw 3.5cqw;padding:2.35cqw 1.4cqw 2.4cqw}
+  .crest {height:15.6cqw;padding-right:1cqw}
+  .okayama-b {width:17cqw}
+  .exam-info {gap:1cqw}
+  .exam-info h3 {font-size:clamp(16px,4.65cqw,27px);margin-right:.18em}
+  .round,.fresh {font-size:clamp(11px,3.1cqw,18px);padding-inline:.62em}
+  .dates {font-size:clamp(12px,3.18cqw,18px);margin:0}
+  .analysis {grid-column:1/-1;margin-top:1.2cqw;padding:1.45cqw 3cqw 1.6cqw 4.4cqw;font-size:max(11px,3.25cqw);background-image:linear-gradient(138deg,transparent 55%,#4074a333 55%),linear-gradient(120deg,#255380,#30567b)}
+  .analysis strong {font-size:5cqw}
+  .analysis b {font-size:4.25cqw;padding:.46em 1.45em;box-shadow:0 2px 5px #00122970}
+  .answer-row .pdfs a {font-size:max(11px,3.35cqw);padding:.58em 0;gap:.18em;min-height:38px}
+  .board-promo {max-width:none;padding:2.5cqw 4cqw;font-size:3.3cqw;min-height:22cqw}
+  .board-promo strong {font-size:5.05cqw}
+  .board-promo .brand {font-size:4.75cqw}
+  #schedule {margin-top:4.4cqw}
+  #schedule h2 {padding-bottom:1.7cqw;border-bottom:1px solid #bdcbdf;margin-bottom:1.4cqw}
+  .pref {grid-template-columns:repeat(2,1fr)}
+  .pref summary {font-size:clamp(14px,3.8cqw,20px);padding:.5em 1em .5em .5em}
+  .pref details:nth-child(n+3) {border-top:1px solid var(--line)}
+  .pref details:not([open]):nth-child(odd) summary:before {display:none}
+  .pref details:not([open]):nth-child(even) summary {border-left:1px solid var(--line)}
+  .pref ul {grid-template-columns:1fr}
+}
+@media(max-width:540px) {
+  #teachers>img {float:none;width:100%;margin:0 0 8px}
+  #teachers .contact {margin-left:0}
+}
+@media(max-width:359px) {
+  .exam-info h3 {font-size:4.55cqw;margin-right:0}
+  .round,.fresh {padding-inline:.43em}
+  .answer-row .pdfs a {gap:0}
+  .answer-row .pdfs a:after {width:1.05em}
+}
