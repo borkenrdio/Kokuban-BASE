@@ -77,7 +77,7 @@ li time{white-space:nowrap;color:var(--muted)}
 #offer{font-size:13px;margin-top:8px}
 .exam-board{
   container-type:inline-size;display:flex;align-items:center;justify-content:space-between;
-  margin-top:24px;padding-inline:7% 4%;border:1px solid #ccdef7;border-radius:12px;
+  padding-inline:7% 4%;border:1px solid #ccdef7;border-radius:12px;
   background:radial-gradient(ellipse 48% 190% at 84% 135%,#c9e3ff 55%,transparent 55.4%),
     linear-gradient(110deg,#f6faff,#dfedff);
 }
@@ -85,9 +85,16 @@ li time{white-space:nowrap;color:var(--muted)}
 .exam-board:is(:hover,:focus-visible){border-color:#508bd8}
 .exam-board span{white-space:nowrap;color:#132e55;font-size:clamp(15px,4.8cqw,22px);font-weight:700;line-height:1.5;letter-spacing:.05em}
 .exam-board strong{display:block;color:#103f99;font:bold clamp(18px,6.7cqw,38px)/1.25 Arial,sans-serif;letter-spacing:-.035em}
-.exam-board img{width:36%;height:clamp(96px,31cqw,148px);object-fit:contain;filter:drop-shadow(0 5px 4px #15396624)}
+.exam-board img{width:36%;height:clamp(78px,25cqw,108px);object-fit:contain;filter:drop-shadow(0 5px 4px #15396624)}
 .exam-board svg{box-sizing:content-box;padding:1.4%;width:clamp(15px,4.8cqw,22px);height:auto;border-radius:50%;background:#1049a8;color:white}
 .exam-board:is(:hover,:focus-visible) svg{background:#052d7d}
+.exam-hero + .exam-board{margin-top:14px}
+.content .exam-board + #check{margin-top:18px}
+@media(min-width:961px){.bulletin-rail .exam-board{margin-bottom:20px}}
+@container (min-width:480px){
+  .exam-board strong{display:inline;margin-left:.35em;font-size:clamp(24px,5cqw,32px)}
+  .exam-board img{width:25%}
+}
 .searching .exam-board{display:none}
 @media print{.exam-board{display:none}}
 .exam-operator{width:min(94%,1120px);margin:0 auto;padding:20px 0;font-size:14px;color:#455775}

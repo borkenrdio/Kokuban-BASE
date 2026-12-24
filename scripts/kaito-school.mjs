@@ -94,8 +94,8 @@ ${credit?'<div class="credit" data-nosnippet>'+credit+'</div>':''}</section>`;
   const side=`<div class="school-side"><nav class="side-jumps" aria-label="ページ内メニュー"><h2>${e.school} <span>${mode}</span></h2>${links(false)}</nav>`;
   const content=`
 ${hero}
-${check}
 @@boardBanner@@
+${check}
 ${analysis}
 ${onScreen}
 ${campus}
