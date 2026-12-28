@@ -150,23 +150,25 @@ function campus(e){
     credit:'写真　<a href="https://commons.wikimedia.org/wiki/File:'+photo.file+'">'+photo.by+'（'+photo.year+'年撮影）</a> · <a href="https://creativecommons.org/'+terms+'/">'+license+'</a>'};
 }
 
+const averagesPublished=new Set();
 function buildSchool(e){
   const rounds=allRounds.filter(r=>r.school===e);
   const files=rounds.flatMap(r=>r.available.map(a=>a.file));
   const short=e.short||e.school;
   const dest=root+'/2027/'+e.key;
   const address=url+'2027/'+e.key+'/';
-  const title='2027年度 '+e.school+' 解答速報'+(e.round?' '+e.round:'')+'｜Kokuban BASE';
-  const desc=e.key==='okayama-b'?'2027年度岡山中学校B方式の解答PDFと入試分析。前年の問題数・難易度と比較し、算数・国語・理科・社会の全16大問で差がつきそうな設問と復習のポイントを解説します。':'2027年度 '+e.school+'の入試解答を速報します。';
+  const title=e.key==='okayama-b'?'2027年度 岡山中学校 B方式の平均点・解答速報｜科目別・大問別｜Kokuban BASE':'2027年度 '+e.school+' 解答速報'+(e.round?' '+e.round:'')+'｜Kokuban BASE';
+  const desc=e.key==='okayama-b'?'2027年度 岡山中学校B方式の科目別平均点は国語74.9点、算数65.9点、理科30.9点、社会38.1点（大問平均の合計・参考値）。全16大問の平均得点・配点と出題分野、解答PDF、前年との比較を掲載しています。':'2027年度 '+e.school+'の入試解答を速報します。';
   const {image,credit}=campus(e);
   const guidePath='scripts/kaito-analysis/'+e.key+'.html';
   const guide=fs.existsSync(guidePath)?read(guidePath).trim():'';
-  const schoolHead=head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=school5">\n</head>');
+  const schoolHead=head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=school6">\n</head>');
   const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,url:address,description:desc,
     inLanguage:'ja',dateModified:e.updated||updated,isPartOf:{'@type':'CollectionPage',url},
     about:{'@type':'School',name:e.school,alternateName:short}};
   if(files.length)schema.mainEntity={'@type':'ItemList',itemListElement:files.map((item,i)=>({...item,position:i+1}))};
-  const {content,side}=renderSchool({e,rounds,guide,date,answers,subjects,subjectOrder,timing,image,credit,updated});
+  const {content,side,hasAverages}=renderSchool({e,rounds,guide,date,answers,subjects,subjectOrder,timing,image,credit,updated});
+  if(hasAverages)averagesPublished.add(e.key);
   const schoolTail=tail.replace('<aside id="teachers"',side+'<aside id="teachers"').replace('</aside>','</aside></div>');
   const tokens={...shareCard(e),boardBanner,home:'/kaito-sokuho/',base:'/kaito-sokuho/',analysisLink:guide?'#study':'/kaito-sokuho/#analysis',title,desc,url:address,schema:JSON.stringify(schema),listStyles:''};
   fs.mkdirSync(dest,{recursive:true});
@@ -190,6 +192,7 @@ const results=publishedRounds.map(({school:e,key,session,available,target})=>{
   const firstAnswer=available.find(a=>answers[key]?.[a.sub]);
   const checkTarget=e.sessions&&firstAnswer?key+'-'+subjects[firstAnswer.sub]:'on-screen';
   const check=firstAnswer?`<a href="${schoolURL(e)}#${checkTarget}">画面で答え合わせ</a>`:'';
+  const averages=averagesPublished.has(e.key)?`<a class="averages" href="${schoolURL(e)}#averages">科目別・大問別の平均点</a>`:'';
   const analysis=hasGuide(e)?`<a class="analysis" href="${schoolURL(e)}#study">入試分析・解説</a>`:'';
   return `<article class="answer-row" id="exam-${key}" aria-labelledby="name-${key}">
   <div class="exam-info">
@@ -202,7 +205,7 @@ const results=publishedRounds.map(({school:e,key,session,available,target})=>{
   </div>
   <div class="exam-date"><span>試験日 <time datetime="${session.date}">${date(session.date).slice(5)}</time></span>${release}</div>
   <div class="answer-files"><h4>解答PDF</h4><div class="pdfs">${links}</div></div>
-  <div class="exam-links">${check}${analysis}</div>
+  <div class="exam-links">${averages}${check}${analysis}</div>
 </article>`;
 });
 const cards=results.join('\n');
@@ -239,7 +242,7 @@ const history=updates.length?`<details class="history" open>
 <ol>${updates.slice(0,5).map(row=>row.entry).join('')}</ol>
 </details>`:'';
 const title='2027年度 中学入試 解答速報｜関西の入試日程・学校別解答PDF｜Kokuban BASE';
-const desc='2027年度の中学入試の解答を学校別・科目別に速報します。';
+const desc='2027年度の中学入試の解答を学校別・科目別に速報します。岡山中学校B方式の科目別・大問別平均点も掲載しています。';
 const schema={'@context':'https://schema.org','@type':'CollectionPage',inLanguage:'ja',name:title,description:desc,url,dateModified:updated,mainEntity:{'@type':'ItemList',itemListElement:pdfs}};
 let html=template;
 const tokens={...shareCard(),home:'#top',base:'',analysisLink:'#analysis',title,desc,url,schema:JSON.stringify(schema),

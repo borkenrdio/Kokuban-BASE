@@ -70,3 +70,21 @@ test('published answers and prior-year comparisons are kept distinct',()=>{
     assert.ok(html.includes('class="explanation"'));
   }
 });
+
+test('Okayama subject and question averages are searchable without JavaScript',()=>{
+  const html=page('okayama-b');
+  assert.ok(index.includes('href="/kaito-sokuho/2027/okayama-b/#averages"'));
+  assert.match(html,/<title>[^<]*岡山中学校 B方式の平均点/);
+  const expected=[
+    ['国語',74.9,[32.3,28.2,14.4]],
+    ['算数',65.9,[22.7,19.2,6.9,5.5,6.2,5.5]],
+    ['理科',30.9,[7.8,8.5,8.4,6.2]],
+    ['社会',38.1,[5.4,19.9,12.8]]
+  ];
+  for(const [subject,total,parts] of expected){
+    assert.ok(html.includes(subject+'<strong>'+total+'点</strong>'));
+    const table=html.split('<caption>'+subject+'の大問別平均点</caption>')[1].split('</table>')[0];
+    assert.deepEqual([...table.matchAll(/<strong>([0-9.]+)点<\/strong>/g)].map(m=>Number(m[1])),parts);
+  }
+  assert.match(html,/社会の38.1点は、[^<]*参考値/);
+});

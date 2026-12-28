@@ -14,41 +14,47 @@ if(historyPanel){
 q.closest('.search').hidden=false;
 const normalize = s=>s.normalize('NFKC').replace(/\s+/g,'').replace(/中学校$/,'').toLowerCase();
 function filter(){
-  const raw=normalize(q.value).replace(/2027年度?|解答速報|回答速報|回答|解答|答え|こたえ|pdf|速報/g,'').replace(/^海陽学園/,'海陽').replace(/^かいよう/,'海陽').replace(/^おかやま/,'岡山');
+  const query=normalize(q.value);
+  const averages=/平均/.test(query);
+  const raw=query.replace(/2027(?:年度?)?|解答速報|回答速報|回答|解答|答え|こたえ|pdf|速報/g,'').replace(/^海陽学園/,'海陽').replace(/^かいよう/,'海陽').replace(/^おかやま/,'岡山');
   const sub=raw.match(/算数|国語|理科|社会/)?.[0];
-  const term=normalize(sub?raw.replace(sub,''):raw);
+  const name=sub?raw.replace(sub,''):raw;
+  const term=normalize(averages?name.replace(/平均(?:得点|点)?|(?:科目|教科)別|大問(?:別|[0-9]+)?|の|入試|[・、]/g,''):name);
   const matches=name=>normalize(name).includes(term)||normalize(name).replace(/学[園院]中/g,'中').includes(term);
-  const searching=!!(term||sub);
+  const searching=!!(term||sub||averages);
   document.getElementById('kaito-sokuho').classList.toggle('searching',searching);
   const guides=document.querySelectorAll('.guide-list>div');
-  for(const guide of guides)guide.hidden=!matches(guide.querySelector('a').textContent);
+  for(const guide of guides)guide.hidden=averages||!matches(guide.querySelector('a').textContent);
   document.getElementById('analysis').hidden=![...guides].some(item=>!item.hidden);
   clear.hidden=!q.value;
   let count=0;
   let published=0;
   for(const school of schools){
-    const match=matches(school.querySelector('.key-link').textContent+school.querySelector('.round').textContent);
+    const schoolName=school.querySelector('.key-link').textContent;
+    const round=school.querySelector('.round').textContent;
+    const match=(!averages||school.querySelector('.averages'))&&
+      (matches(schoolName+round)||matches(schoolName.replace(/中学校$/,'中')+round)||matches(schoolName.replace(/中学校$/,'')+round));
     for(const a of school.querySelectorAll('.pdfs a'))a.hidden=!!sub&&!a.textContent.includes(sub);
     school.hidden=!match||!school.querySelector('.pdfs a:not([hidden])');
     if(!school.hidden)published++;
   }
   answers.hidden=!published;
 
-  document.querySelector('#latest').textContent=term||sub?'学校検索の結果':'最新の解答速報';
+  document.querySelector('#latest').textContent=averages?'平均点の掲載校':searching?'学校検索の結果':'最新の解答速報';
   for(const group of groups){
     let n=0;
     for(const li of group.querySelectorAll('li')){
       const subjectMatch=!sub||!!li.dataset.subjects?.includes(sub);
-      li.hidden=!subjectMatch||!matches(li.dataset.region+li.querySelector('span').textContent+' '+(li.dataset.alias||''));
+      li.hidden=averages||!subjectMatch||!matches(li.dataset.region+li.querySelector('span').textContent+' '+(li.dataset.alias||''));
       if(!li.hidden)n++;
     }
     count+=n;
     group.hidden=!n;
-    group.open=!!(term||sub) && !!n;
+    group.open=searching && !!n;
     group.querySelector('small').textContent=n+'校';
   }
   document.querySelector('#schedule').hidden=!count;
-  document.querySelector('[role=status]').textContent=!term&&!sub?'': count+published?
+  document.querySelector('[role=status]').textContent=!searching?'': count+published?
     '公開済み '+published+'件　掲載予定 '+count+'校':'該当する学校がありません。学校名の一部で検索してください。';
 }
 q.addEventListener('input',filter);

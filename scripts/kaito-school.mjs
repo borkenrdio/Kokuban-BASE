@@ -81,6 +81,8 @@ ${published?'':'<p class="exam-note">'+timing+'</p>'}</section>`;
 <div><h3>${e.school}　${mode}</h3><dl class="dates"><div><dt>試験日</dt><dd>${examDays}</dd></div>${announced?'<div><dt>合格発表</dt><dd>'+announced+'</dd></div>':''}</dl>
 <p class="exam-note">正式な合否は各校の発表でご確認ください。</p></div>${image}</div>
 ${credit?'<div class="credit" data-nosnippet>'+credit+'</div>':''}</section>`;
+  const hasAverages=guide.includes('id="averages"');
+  const averageIcon=icon('M4 20V12h4v8zM10 20V4h4v16zM16 20V9h4v11z');
   const nav=[
     ['#check',published?'解答一覧':'公開予定'],
     ['#study',published?'全体講評':'出題傾向'],
@@ -89,7 +91,8 @@ ${credit?'<div class="credit" data-nosnippet>'+credit+'</div>':''}</section>`;
   ];
   const links=mobile=>nav.map(([href,label],i)=>{
     if((href==='/kaito-sokuho/'&&!mobile)||(href==='#study'&&!guide))return '';
-    return '<a href="'+href+'">'+icons[i]+label+'</a>'+(href==='#study'&&!mobile?'<div>'+subjectLinks+'</div>':'');
+    const averages=href==='#study'&&hasAverages?'<a href="#averages">'+averageIcon+'平均点</a>':'';
+    return averages+'<a href="'+href+'">'+icons[i]+label+'</a>'+(href==='#study'&&!mobile?'<div>'+subjectLinks+'</div>':'');
   }).join('');
   const side=`<div class="school-side"><nav class="side-jumps" aria-label="ページ内メニュー"><h2>${e.school} <span>${mode}</span></h2>${links(false)}</nav>`;
   const content=`
@@ -102,5 +105,5 @@ ${campus}
 <a class="exam-home" href="/kaito-sokuho/">← 入試トップへ戻る</a>
 <nav class="mobile-jumps" aria-label="解答速報のショートカット">${links(true)}</nav>
 `;
-  return {content,side};
+  return {content,side,hasAverages};
 }
