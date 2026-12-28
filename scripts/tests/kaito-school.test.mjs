@@ -73,6 +73,9 @@ test('published answers and prior-year comparisons are kept distinct',()=>{
 
 test('Okayama subject and question averages are searchable without JavaScript',()=>{
   const html=page('okayama-b');
+  assert.ok(html.includes('datetime="2026-12-24T09:00+09:00"'));
+  const {updated}=exams.find(e=>e.key==='okayama-b');
+  assert.ok(html.includes('"dateModified":"'+updated+'"'));
   assert.ok(index.includes('href="/kaito-sokuho/2027/okayama-b/#averages"'));
   assert.match(html,/<title>[^<]*岡山中学校 B方式の平均点/);
   const expected=[
