@@ -162,7 +162,7 @@ function buildSchool(e){
   const {image,credit}=campus(e);
   const guidePath='scripts/kaito-analysis/'+e.key+'.html';
   const guide=fs.existsSync(guidePath)?read(guidePath).trim():'';
-  const schoolHead=head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=school6">\n</head>');
+  const schoolHead=head.replace('</head>','<link rel="stylesheet" href="/kaito-sokuho/analysis.css?v=avg20261228">\n</head>');
   const schema={'@context':'https://schema.org','@type':'CollectionPage',name:title,url:address,description:desc,
     inLanguage:'ja',dateModified:e.updated||updated,isPartOf:{'@type':'CollectionPage',url},
     about:{'@type':'School',name:e.school,alternateName:short}};
